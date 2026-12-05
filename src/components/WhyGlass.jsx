@@ -78,7 +78,7 @@ export default function WhyGlass() {
   }, []);
 
   return (
-    <section className="relative isolate py-20 md:py-28 overflow-hidden">
+    <section id="faq" className="relative isolate py-20 md:py-28 overflow-hidden">
       <div className="max-w-[1140px] mx-auto px-6 relative z-10">
         {/* ── Header ── */}
         <div className="text-center mb-14">

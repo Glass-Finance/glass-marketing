@@ -2,6 +2,7 @@ import { useNavigate } from "react-router-dom";
 import { MapPin, X, Instagram, Linkedin } from "lucide-react";
 import { Crisp } from "crisp-sdk-web";
 import { goToApp } from "../utils/deviceRedirect";
+import { LEGAL_ENTITY_NAME } from "../constants/legal";
 import glassLogo from "../assets/Glass.webp";
 import BlurText from "./ui/BlurText";
 import { LandingCta } from "./ui/LandingCta";
@@ -18,7 +19,6 @@ const links = {
   Product: [
     { label: "Features", href: "/#solution" },
     { label: "How It Works", href: "/#how-it-works" },
-    { label: "Pricing", href: "/#pricing" },
     { label: "Integrations", href: null },
   ],
   "Use Cases": [
@@ -186,7 +186,8 @@ export default function Footer() {
         {/* Copyright */}
         <div className="border-t border-white/10 pt-7 text-center">
           <p className="text-[13px] text-white/50">
-            Copyright © {new Date().getFullYear()} Glass Limited | Made for Nigerian communities
+            Copyright © {new Date().getFullYear()} {LEGAL_ENTITY_NAME} | Made for Nigerian
+            communities
           </p>
         </div>
       </div>

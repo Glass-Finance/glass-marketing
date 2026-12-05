@@ -1357,6 +1357,51 @@ section {
   }
 }
 
+/* ── How it works: scroll-pinned steps ───────────────────────────────────────
+   ADD to src/index.css, anywhere after the existing .hiw-* block.
+
+   .hiw-track is tall; .hiw-pin is sticky inside it and one viewport high, so
+   the card stays put while the track scrolls past. useScrollSteps() turns the
+   scrolled distance into the active step. The extra height of the track
+   (calc below) is the scroll distance: ONE zone of 55svh per step. Raise
+   55svh for a slower, longer pause per step; lower it for quicker steps.
+
+   --hiw-nav is the height of the fixed site header, so the pinned card is
+   centred in the space BELOW it. Match it to the real header height. */
+
+.hiw-track {
+  --hiw-nav: 72px;
+  position: relative;
+  height: calc(100vh + var(--hiw-steps, 4) * 55vh);
+  height: calc(100svh + var(--hiw-steps, 4) * 55svh);
+}
+
+.hiw-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--hiw-nav) 0 20px;
+}
+
+.hiw-pin .hiw-slot {
+  width: 100%;
+}
+
+/* Desktop: the card keeps its 1216:587 shape, so on a short window it must
+   shrink to fit the height left under the header (otherwise the pinned card
+   would be cut off). Never wider than its column. */
+@media (min-width: 761px) {
+  .hiw-pin .hiw-slot {
+    width: min(100%, calc((100vh - var(--hiw-nav) - 72px) * 1216 / 587));
+    width: min(100%, calc((100svh - var(--hiw-nav) - 72px) * 1216 / 587));
+  }
+}
+
 /* ── Crisp support-chat launcher ─────────────────────────────────────────
    Kept in sync with glass-waitlist's index.css — same Crisp website ID on
    both properties, so the landing and the app must render the same

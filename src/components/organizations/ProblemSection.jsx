@@ -97,11 +97,11 @@ const SCENE =
 
 // The callout card that wipes in beside a device (or under it on phones).
 const NOTE_WRAP =
-  "flex items-center [clip-path:inset(0_100%_0_0)] transition-[clip-path] duration-700 [&.show]:[clip-path:inset(0)] max-[760px]:flex-col max-[760px]:items-center";
+  "w-max flex items-center [clip-path:inset(0_100%_0_0)] transition-[clip-path] duration-700 [&.show]:[clip-path:inset(0)] max-[760px]:flex-col max-[760px]:items-center";
 const NOTE_LINE =
   "w-[46px] flex-none border-t-2 border-dashed border-[#e0ab88] max-[760px]:h-7 max-[760px]:w-auto max-[760px]:border-t-0 max-[760px]:border-l-2";
 const NOTE_CARD =
-  "max-w-[210px] rounded-lg border-l-4 border-[#e0ab88] bg-white px-4 py-3 text-[15px] leading-[1.35] font-medium text-[#0f1d6e] shadow-[0_8px_24px_#0000001a]";
+  "w-[210px] rounded-lg border-l-4 border-[#e0ab88] bg-white px-4 py-3 text-[15px] leading-[1.35] font-medium text-[#0f1d6e] shadow-[0_8px_24px_#0000001a]";
 
 // Device: fades up when its scene turns on.
 const DEVICE =
@@ -322,7 +322,7 @@ export default function ProblemSection() {
       <div className="mx-auto max-w-[1200px]">
         {/* ── Header ── */}
         <header className="mx-auto max-w-[900px] text-center">
-           <span className="inline-flex items-center border border-brand-deep/25 text-brand-deep text-[13px] font-medium px-5 py-2 rounded-full">
+          <span className="inline-flex items-center border border-brand-deep/25 text-brand-deep text-[13px] font-medium px-5 py-2 rounded-full">
             The Problem
           </span>
           <h2 className="text-[clamp(26px,5vw,58px)] font-bold text-brand-ink leading-[1.15] tracking-[-0.02em] mb-4">
