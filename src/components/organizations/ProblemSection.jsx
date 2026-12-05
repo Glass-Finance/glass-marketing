@@ -20,7 +20,6 @@
  */
 
 import { useEffect, useRef } from "react";
-import { Clock3, Eye } from "lucide-react";
 import { cldUrl } from "../../lib/cloudinary";
 import ProblemStoryBackdrop from "../ProblemStoryBackdrop";
 import laptopSheet from "../../assets/problem/laptop-sheet.svg";
@@ -373,7 +372,7 @@ export default function ProblemSection() {
 
             {/* ── Scene 1: group chat ── */}
             <div data-role="scene" className={SCENE}>
-              <div className="flex items-center justify-center max-[760px]:flex-col">
+              <div className="relative flex flex-col items-center">
                 <div
                   className={PHONE}
                   role="img"
@@ -411,7 +410,7 @@ export default function ProblemSection() {
                   </div>
                   <img src={phoneFrame} alt="" draggable="false" className={FRAME} />
                 </div>
-                <div data-role="chatNote" className={`mt-[120px] max-[760px]:mt-4 ${NOTE_WRAP}`}>
+                <div data-role="chatNote" className={`absolute top-[120px] left-full max-[760px]:static max-[760px]:mt-4 ${NOTE_WRAP}`}>
                   <i className={NOTE_LINE} />
                   <span className={NOTE_CARD}>
                     Everyone says they&apos;ve paid. Who actually did?
@@ -422,7 +421,7 @@ export default function ProblemSection() {
 
             {/* ── Scene 2: bank SMS ── */}
             <div data-role="scene" className={SCENE}>
-              <div className="flex items-center justify-center max-[760px]:flex-col">
+              <div className="relative flex flex-col items-center">
                 <div
                   className={PHONE}
                   role="img"
@@ -497,7 +496,7 @@ export default function ProblemSection() {
                   </div>
                   <img src={phoneFrame} alt="" draggable="false" className={FRAME} />
                 </div>
-                <div data-role="chatNote" className={`mt-[120px] max-[760px]:mt-3 ${NOTE_WRAP}`}>
+                <div data-role="chatNote" className={`absolute top-[120px] left-full max-[760px]:static max-[760px]:mt-4 ${NOTE_WRAP}`}>
                   <i className={NOTE_LINE} />
                   <span className={NOTE_CARD}>Who is J Ngozi? Which member? Which due?</span>
                 </div>
