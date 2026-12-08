@@ -1,0 +1,21 @@
+# GlassPay
+
+> GlassPay helps Nigerian associations, clubs, and schools collect and track community payments. Members can pay dues, subscriptions, and contributions through GlassPay.
+
+## Product
+
+- [For organizations](https://glasspay.app/): How organizers collect and track community payments.
+- [For members](https://glasspay.app/members): How members join a community and pay dues, subscriptions, and contributions.
+
+## Account access
+
+- [Register](https://app.glasspay.app/sign-up): Create a GlassPay account for your organization.
+- [Sign in](https://app.glasspay.app/sign-in): Access your existing GlassPay account.
+
+## Policies
+
+- [Privacy Policy](https://glasspay.app/privacy): How GlassPay handles personal information.
+- [Terms of Service](https://glasspay.app/terms): Terms for using GlassPay.
+- [Cookie Policy](https://glasspay.app/cookies): How GlassPay uses cookies.
+- [Acceptable Use Policy](https://glasspay.app/acceptable-use): Rules for using the service.
+- [Refund Policy](https://glasspay.app/refund-policy): GlassPay’s policy on refunds.
