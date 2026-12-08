@@ -64,7 +64,7 @@ export default function Hero() {
         .hero-blur-blobs { display: none !important; }
       }
     `}</style>
-      <section className="relative h-[599px] overflow-hidden pt-[107px] sm:h-auto sm:pt-[120px] xl:h-[979px]">
+      <section className="relative overflow-hidden pt-[107px] sm:pt-[120px] xl:h-[979px]">
         <div
           className="hero-wave-bg absolute inset-0 w-full h-full"
           style={{
@@ -119,18 +119,20 @@ export default function Hero() {
         </div>
 
         <div
-          className="relative z-10 w-full max-w-[720px] mx-auto text-center px-6 pb-[65px] sm:pb-8"
+          className="relative z-10 w-full max-w-[1200px] mx-auto text-center px-6 pb-[65px] sm:pb-8"
           style={{ fontFamily: "Inter,-apple-system,sans-serif" }}
         >
           <Reveal variant="up" delay={80}>
-            <h1 className="mx-auto mb-7 max-w-[885px] text-center text-[clamp(30px,6vw,64px)] font-bold leading-[1.05] tracking-tight text-white sm:mb-8">
-              Manage Community Payments Effortlessly
+            <h1 className="mx-auto mb-7 max-w-[1100px] text-center text-[clamp(30px,6vw,64px)] font-bold leading-[1.25] tracking-tight text-white sm:mb-8 md:whitespace-nowrap md:text-[clamp(36px,5vw,64px)]">
+              Collect dues. Track payments.
+              <br className="hidden md:block" /> Manage members.
             </h1>
           </Reveal>
           <Reveal variant="up" delay={160}>
-            <p className="mx-auto mb-8 max-w-[767px] text-[16px] leading-[1.25] text-white/70 sm:mb-10 sm:text-[18px] sm:leading-relaxed">
-              Create payment plans, collect dues and contributions, and track every member&apos;s
-              payment in one place. No more chasing transfers or updating spreadsheets.
+            <p className="mx-auto mb-8 max-w-[760px] text-[16px] leading-[1.25] text-white/70 sm:mb-10 sm:text-[18px] sm:leading-relaxed">
+              Give your community a simpler way to manage contributions. Create payment plans, keep
+              member records organised, and see who has paid without chasing transfers or updating
+              spreadsheets.
             </p>
           </Reveal>
           <Reveal variant="up" delay={240}>
@@ -151,7 +153,7 @@ export default function Hero() {
                   e.currentTarget.style.boxShadow = "";
                 }}
               >
-                Create Your Community
+                Set Up Your Organization
                 <motion.span
                   animate={{ x: [0, 5, 0] }}
                   transition={{
@@ -170,7 +172,7 @@ export default function Hero() {
 
         <Reveal variant="up" delay={360}>
           <div className="relative z-10 w-full px-4 sm:px-8 pb-0 xl:translate-y-[35px]">
-            <div className="mx-auto aspect-[340/455] w-full max-w-[340px] overflow-hidden rounded-[8px] sm:aspect-[16/10] sm:max-w-[1010px] sm:rounded-[24px] xl:aspect-[1010/1081]">
+            <div className="mx-auto aspect-[7/4] w-full max-w-[520px] overflow-hidden rounded-[8px] sm:aspect-[16/10] sm:max-w-[1010px] sm:rounded-[24px] xl:aspect-[1010/1081]">
               <video
                 className="block h-full w-full rounded-[8px] object-cover object-top xl:rounded-[12px]"
                 autoPlay
