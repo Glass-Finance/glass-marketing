@@ -38,6 +38,7 @@ const RAW_BUTTON_DEBT = [
   "src/components/Security.jsx",
   "src/components/UseCases.jsx",
   "src/components/WhyGlass.jsx",
+  "src/components/organizations/OrganizationAI.jsx", // Demo controls need wrapping text and animated-cursor targets.
   "src/components/organizations/ProblemSection.jsx",
   "src/components/organizations/dashboard-overlay/DashboardScreen.jsx",
   "src/components/organizations/dashboard-overlay/MembersScreen.jsx",
