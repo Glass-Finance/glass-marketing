@@ -1,11 +1,10 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import OrganizationHowItWorks from "./OrganizationHowItWorks";
 
-// jsdom has no IntersectionObserver, which is the component's no-IO branch:
-// every card reveals immediately. That is also the assertion surface here —
-// what the section renders, not how it animates.
+// The inactive slides are aria-hidden while the carousel is not scrolled.
+// Include hidden slides so the test can verify the complete sequence.
 const renderSection = () =>
   render(
     <MemoryRouter>
@@ -21,23 +20,29 @@ describe("OrganizationHowItWorks", () => {
 
   it("renders the reference header copy", () => {
     renderSection();
-    expect(screen.getByRole("heading", { level: 2, name: "How it works" })).toBeTruthy();
+    expect(screen.getByText("How We Work")).toBeTruthy();
+    expect(
+      screen.getByRole("heading", {
+        level: 2,
+        name: "From setup to collecting dues. All in one place.",
+      }),
+    ).toBeTruthy();
     expect(
       screen.getByText(
-        "From an empty workspace to a live community that collects payments, in four steps.",
+        "Set up your community, link member payment methods, and let Glass handle the rest.",
       ),
     ).toBeTruthy();
   });
 
   it("renders all four steps, in order, with their titles", () => {
     renderSection();
-    const steps = screen.getAllByLabelText(/^Step \d$/);
+    const steps = Array.from(document.querySelectorAll(".hiw-scene"));
     expect(steps).toHaveLength(4);
     expect(steps.map((step) => step.getAttribute("aria-label"))).toEqual([
-      "Step 1",
-      "Step 2",
-      "Step 3",
-      "Step 4",
+      "1 of 4",
+      "2 of 4",
+      "3 of 4",
+      "4 of 4",
     ]);
 
     // Each title line is its own block element, so textContent has no
@@ -49,13 +54,13 @@ describe("OrganizationHowItWorks", () => {
       "Launch YourCommunity",
     ];
     steps.forEach((step, i) => {
-      expect(within(step).getByRole("heading").textContent).toBe(titles[i]);
+      expect(step.querySelector("h3")?.textContent).toBe(titles[i]);
     });
   });
 
   it("loads the four screenshots and four icons from /hiw", () => {
     renderSection();
-    const steps = screen.getAllByLabelText(/^Step \d$/);
+    const steps = Array.from(document.querySelectorAll(".hiw-scene"));
     steps.forEach((step, i) => {
       // The icon is aria-hidden, so it is out of the accessibility tree and
       // getAllByRole("img") would (correctly) skip it — query the DOM for
