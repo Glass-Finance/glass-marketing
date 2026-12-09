@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useSeoMeta } from "../../hooks/useSeoMeta";
 import LegalPageLayout from "../../components/legal/LegalPageLayout";
+import { LEGAL_ENTITY_NAME } from "../../constants/legal";
 
 export default function CookiePolicy() {
   useSeoMeta({
@@ -16,10 +17,10 @@ export default function CookiePolicy() {
       lastUpdated="22nd of October, 2026"
     >
       <p>
-        This Cookie Policy explains how Glass Limited ("Glass," "we," "us," "our") uses cookies and
-        similar technologies on our website and applications (the "Platform"). This Policy
-        supplements our <Link to="/privacy">Privacy Policy</Link> and should be read alongside it.
-        Capitalized terms not defined here have the meaning given in the{" "}
+        This Cookie Policy explains how {LEGAL_ENTITY_NAME} ("Glass," "we," "us," "our") uses
+        cookies and similar technologies on our website and applications (the "Platform"). This
+        Policy supplements our <Link to="/privacy">Privacy Policy</Link> and should be read
+        alongside it. Capitalized terms not defined here have the meaning given in the{" "}
         <Link to="/terms">Terms of Service</Link>.
       </p>
 
@@ -150,7 +151,7 @@ export default function CookiePolicy() {
 
       <h2>16. Contact Us</h2>
       <p>
-        Glass Limited
+        {LEGAL_ENTITY_NAME}
         <br />
         Email: <a href="mailto:legal@glasspay.app">legal@glasspay.app</a>
         <br />

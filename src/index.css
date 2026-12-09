@@ -528,6 +528,7 @@ section {
   --st-green-ink: #0a7a2b;
   --st-radius-sm: 2px;
   --st-banner: #ccd8fd;
+  --st-border: rgb(0 0 0 / 0.1);
   --st-ease: cubic-bezier(0.22, 0.8, 0.3, 1);
 }
 
@@ -562,7 +563,7 @@ section {
 .st-card {
   background: #fff;
   border: 1px solid var(--st-line);
-  border-radius: 14px;
+  border-radius: var(--st-radius-sm);
   padding: 9px;
   display: flex;
   flex-direction: column;
@@ -608,7 +609,7 @@ section {
 .st-stage {
   position: relative;
   aspect-ratio: 1.75 / 1;
-  border-radius: 8px;
+  border-radius: var(--st-radius-sm);
   overflow: hidden;
   background:
     radial-gradient(60% 70% at 25% 55%, #dfe2f4 0, transparent 70%),
@@ -1031,7 +1032,7 @@ section {
 .st-btn {
   flex: none;
   padding: 12px 24px;
-  border: 1px solid var(--st-ink);
+  border: 1px solid var(--st-border);
   border-radius: var(--st-radius-sm);
   background: transparent;
   font:
@@ -1090,44 +1091,313 @@ section {
   }
 }
 
-/* ── Crisp support-chat launcher ─────────────────────────────────────────
-   Kept in sync with glass-waitlist's index.css — same Crisp website ID on
-   both properties, so the landing and the app must render the same
-   launcher. Per design: a compact 30px launcher whose 16px white bubble
-   glyph (public/crisp-launcher-glyph.svg) sits on the Glass brand blue
-   (#002fa7). The Glass logo is not part of the widget at all: CrispChat's
-   observer permanently strips the dashboard-set website avatar from the
-   DOM (it is re-injected on every open/close repaint, so CSS hiding alone
-   always reverts) — the glyph is the only icon that ever renders.
+/* ── How it works section: one card, four switching scenes ──────────────────
+   There is a single .hiw-card (a container: `container-type: inline-size`),
+   so every dimension inside is written in cqw — one unit of the card's own
+   width — which lets the 1216x587 composition scale from a phone to a wide
+   viewport with no width media query. The one breakpoint below is for the
+   layout flip, not sizing.
 
-   Structure verified against the live widget (2026-10-30): the launcher is
-   a DIV, not an anchor — #crisp-chatbox > div > div[role="button"] — and
-   the icon stack is spans: the circle layer span[data-id="chat_closed"]
-   and a white disc on top. The disc is neutralized here (opacity); the
-   glyph is painted on the circle span. The pre-chat entice toast is a
-   sibling layer inside the button and the open chat window is a separate
-   branch — neither is touched. Selectors avoid Crisp's hashed cc-* classes
-   on purpose. img-src 'self' in vercel.json covers the self-hosted SVG. */
-#crisp-chatbox > div > div[role="button"] {
-  width: 30px !important;
-  height: 30px !important;
+   Inside the card sit four .hiw-scene panels stacked on top of each other
+   (icon + title + framed screenshot each). Only .is-active is visible.
+   Switching is a two-speed transition:
+     · a scene's elements rest in their "before entrance" state and leave
+       QUICKLY (no delays) when it stops being active;
+     · when it becomes active they play in on a staggered, delayed sequence
+       (starting ~.25s in, so the outgoing scene has cleared): frame, then
+       screenshot, then icon spring, then title lines.
+   The same sequence plays the first time the card scrolls into view.
+
+   Playback timing (STEP_MS) lives in OrganizationHowItWorks.jsx.
+
+   Colours are hardcoded light-theme values: this site is light-only. */
+
+.hiw-card {
+  --hiw-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 1216/587;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #3a2776 url("/hiw/how-it-works-background.webp") center / cover no-repeat;
+  /* hidden until first on screen: wipes down from its own top edge */
+  clip-path: inset(0 0 100% 0 round 10px);
+  opacity: 0;
 }
 
-/* The icon layer is ONE span that Crisp toggles between data-id
-   chat_closed and chat_opened — the open-state node stays in the DOM as
-   the visible launcher after the chat closes — so the glyph is painted on
-   both identities and the icon can never revert to Crisp's default. */
-#crisp-chatbox > div > div[role="button"] span[data-id="chat_closed"],
-#crisp-chatbox > div > div[role="button"] span[data-id="chat_opened"] {
-  background-color: #002fa7 !important;
-  background-image: url("/crisp-launcher-glyph.svg") !important;
-  background-size: 16px 16px !important;
-  background-position: center !important;
-  background-repeat: no-repeat !important;
+.hiw-card.is-in {
+  clip-path: inset(0 0 0 0 round 10px);
+  opacity: 1;
+  transition:
+    clip-path 0.9s var(--hiw-ease),
+    opacity 0.4s;
 }
 
-/* Neutralize the inner icon stack (white disc layer). */
-#crisp-chatbox > div > div[role="button"] span[data-id="chat_closed"] span,
-#crisp-chatbox > div > div[role="button"] span[data-id="chat_opened"] span {
-  opacity: 0 !important;
+/* ── scenes: stacked, one visible ── */
+
+.hiw-scene {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  /* stay painted just long enough for the quick exit to finish */
+  transition: visibility 0s 0.45s;
+}
+
+.hiw-scene.is-active {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.hiw-info {
+  position: absolute;
+  top: 50%;
+  left: var(--ix);
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 1.3cqw;
+}
+
+.hiw-ico {
+  flex: none;
+  width: 5.92cqw;
+  height: 5.92cqw;
+  opacity: 0;
+  transform: scale(0.55) rotate(-12deg);
+  transition:
+    opacity 0.25s,
+    transform 0.25s;
+}
+
+.hiw-ico img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hiw-card h3 {
+  margin: 0;
+  font-size: 2.63cqw;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #e6def2;
+  white-space: nowrap;
+}
+
+/* Each title line gets an overflow-hidden wrapper so it can rise from below
+   its own baseline instead of fading. */
+.hiw-ln {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+}
+
+.hiw-ln > span {
+  display: block;
+  transform: translateY(110%);
+  transition: transform 0.3s;
+}
+
+.hiw-frame {
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  opacity: 0;
+  transform: scale(0.965);
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
+}
+
+.hiw-screen {
+  position: absolute;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(10, 5, 40, 0.35);
+  opacity: 0;
+  transform: translateX(calc(var(--dir) * 48px));
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
+}
+
+.hiw-screen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+
+/* ── the entrance sequence, when a scene becomes active ── */
+
+.hiw-scene.is-active .hiw-frame {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.6s 0.25s,
+    transform 0.9s 0.25s var(--hiw-ease);
+}
+
+.hiw-scene.is-active .hiw-screen {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.6s 0.4s,
+    transform 1s 0.4s var(--hiw-ease);
+}
+
+.hiw-scene.is-active .hiw-ico {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.4s 0.65s,
+    transform 0.7s 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hiw-scene.is-active .hiw-ln > span {
+  transform: none;
+  transition: transform 0.8s var(--hiw-ease);
+}
+
+.hiw-scene.is-active .hiw-ln:nth-child(1) > span {
+  transition-delay: 0.8s;
+}
+
+.hiw-scene.is-active .hiw-ln:nth-child(2) > span {
+  transition-delay: 0.92s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* No autoplay (the component skips its timer) and no
+     motion: the active scene shows complete, immediately. Inactive scenes
+     stay hidden via their own visibility. */
+  .hiw-card,
+  .hiw-frame,
+  .hiw-screen,
+  .hiw-ico,
+  .hiw-ln > span {
+    clip-path: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .hiw-scene {
+    transition: none !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .hiw-card {
+    aspect-ratio: auto;
+    display: grid;
+    padding: 22px;
+  }
+
+  .hiw-scene {
+    position: relative;
+    inset: auto;
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 22px;
+  }
+
+  .hiw-info {
+    position: static;
+    transform: none;
+    gap: 12px;
+    order: 1;
+  }
+
+  .hiw-ico {
+    width: 44px;
+    height: 44px;
+  }
+
+  .hiw-card h3 {
+    font-size: clamp(16px, 4.6vw, 20px);
+    /* Never clip a title on a narrow phone: let a line wrap rather than
+       overflow the panel (the desktop nowrap stays). */
+    white-space: normal;
+    min-width: 0;
+  }
+
+  /* The desktop line breaks come from separate .hiw-ln blocks. On mobile,
+     let them sit side by side so the title only wraps when it runs out of
+     room. inline-block keeps the overflow-hidden "rise" animation working. */
+  .hiw-ln {
+    display: inline-block;
+    vertical-align: top;
+    margin-right: 0.25em;
+  }
+
+  .hiw-frame {
+    position: relative;
+    left: auto !important;
+    top: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    order: 2;
+    padding: 10px;
+  }
+
+  .hiw-screen {
+    position: relative;
+    left: auto !important;
+    top: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: var(--ar);
+    /* rises into place instead of sliding in from the side */
+    transform: translateY(30px);
+  }
+}
+
+/* ── How it works: scroll-pinned steps ───────────────────────────────────────
+   ADD to src/index.css, anywhere after the existing .hiw-* block.
+
+   .hiw-track is tall; .hiw-pin is sticky inside it and one viewport high, so
+   the card stays put while the track scrolls past. useScrollSteps() turns the
+   scrolled distance into the active step. The extra height of the track
+   (calc below) is the scroll distance: ONE zone of 55svh per step. Raise
+   55svh for a slower, longer pause per step; lower it for quicker steps.
+
+   --hiw-nav is the height of the fixed site header, so the pinned card is
+   centred in the space BELOW it. Match it to the real header height. */
+
+.hiw-track {
+  --hiw-nav: 72px;
+  position: relative;
+  height: calc(100vh + var(--hiw-steps, 4) * 55vh);
+  height: calc(100svh + var(--hiw-steps, 4) * 55svh);
+}
+
+.hiw-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--hiw-nav) 0 20px;
+}
+
+.hiw-pin .hiw-slot {
+  width: 100%;
+}
+
+/* Desktop: the card keeps its 1216:587 shape, so on a short window it must
+   shrink to fit the height left under the header (otherwise the pinned card
+   would be cut off). Never wider than its column. */
+@media (min-width: 761px) {
+  .hiw-pin .hiw-slot {
+    width: min(100%, calc((100vh - var(--hiw-nav) - 72px) * 1216 / 587));
+    width: min(100%, calc((100svh - var(--hiw-nav) - 72px) * 1216 / 587));
+  }
 }

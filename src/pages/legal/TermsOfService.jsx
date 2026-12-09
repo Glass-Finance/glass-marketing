@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useSeoMeta } from "../../hooks/useSeoMeta";
 import LegalPageLayout from "../../components/legal/LegalPageLayout";
+import { LEGAL_ENTITY_NAME } from "../../constants/legal";
 
 export default function TermsOfService() {
   useSeoMeta({
@@ -16,11 +17,11 @@ export default function TermsOfService() {
       lastUpdated="22nd of October, 2026"
     >
       <p>
-        These Terms of Service ("Terms," "Agreement") are a binding legal agreement between Glass
-        Finance Limited ("Glass," "we," "us," or "our"), a company incorporated under the laws of
-        the Federal Republic of Nigeria, and you ("you," "your," or "User"), governing your access
-        to and use of the Glass website, mobile applications, dashboards, APIs, and related services
-        (collectively, the "Platform" or "Services").
+        These Terms of Service ("Terms," "Agreement") are a binding legal agreement between{" "}
+        {LEGAL_ENTITY_NAME} ("Glass," "we," "us," or "our"), a company incorporated under the laws
+        of the Federal Republic of Nigeria, and you ("you," "your," or "User"), governing your
+        access to and use of the Glass website, mobile applications, dashboards, APIs, and related
+        services (collectively, the "Platform" or "Services").
       </p>
       <p>
         By creating an account, accessing, or using the Platform, you agree to be bound by these
@@ -100,7 +101,7 @@ export default function TermsOfService() {
         </li>
         <li>
           <strong>"Affiliate"</strong> means any entity that controls, is controlled by, or is under
-          common control with Glass Limited.
+          common control with {LEGAL_ENTITY_NAME}.
         </li>
       </ul>
 
@@ -386,8 +387,8 @@ export default function TermsOfService() {
       <h2>17. Intellectual Property</h2>
       <p>
         17.1 The Platform, including its software, design, trademarks (including "Glass" and
-        associated logos), and underlying technology, is owned by Glass Limited or its licensors and
-        is protected by Nigerian and international intellectual property law.
+        associated logos), and underlying technology, is owned by {LEGAL_ENTITY_NAME} or its
+        licensors and is protected by Nigerian and international intellectual property law.
       </p>
       <p>
         17.2 Nothing in this Agreement transfers ownership of Glass's intellectual property to any
@@ -619,7 +620,7 @@ export default function TermsOfService() {
 
       <h2>33. Contact Information</h2>
       <p>
-        Glass Limited
+        {LEGAL_ENTITY_NAME}
         <br />
         Email: <a href="mailto:legal@glasspay.app">legal@glasspay.app</a>
         <br />
