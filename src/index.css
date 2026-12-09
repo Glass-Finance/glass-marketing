@@ -1119,7 +1119,7 @@ section {
   aspect-ratio: 1216/587;
   border-radius: 10px;
   overflow: hidden;
-  background: #3a2776 url("/hiw/card-bg.webp") center / cover no-repeat;
+  background: #3a2776 url("/hiw/how-it-works-background.webp") center / cover no-repeat;
   /* hidden until first on screen: wipes down from its own top edge */
   clip-path: inset(0 0 100% 0 round 10px);
   opacity: 0;
