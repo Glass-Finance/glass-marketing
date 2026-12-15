@@ -1,0 +1,21 @@
+# GlassPay
+
+> GlassPay is a financial management platform for organizations to collect money from their members. It is built for Nigerian associations, clubs, and schools, and supports recurring and one-time payment plans, outstanding-payment follow-up, and member payment histories. Members use it to pay dues and review their payment history and receipts. The product app is at https://app.glasspay.app/ (login required).
+
+This site is the public marketing site. It covers product overviews for organizations and members, use cases, security information, and legal policies. Account and payment functionality lives in the app, not on this site.
+
+## Product
+
+- [Organization overview](https://glasspay.app/): Overview for community leaders, covering payment plans, collections, and member-record information.
+- [Organization features](https://glasspay.app/#solution): Recurring and one-time payment plans, outstanding-payment follow-up, and member payment histories.
+- [How it works](https://glasspay.app/#how-it-works): The organization setup flow, from creating a community to launching it.
+- [Use cases](https://glasspay.app/#use-cases): Examples for schools and alumni groups, professional bodies, clubs and associations, and religious organizations.
+- [FAQ](https://glasspay.app/#faq): Answers to common questions about using GlassPay.
+- [Member overview](https://glasspay.app/members): Information for members on paying dues, reminders, payment history, and receipts.
+- [Security and trust](https://glasspay.app/#security): What the site says about payment security and data protection.
+
+## Optional
+
+- [Privacy policy](https://glasspay.app/privacy): How personal information is collected and used.
+- [Terms of service](https://glasspay.app/terms): Terms governing access to and use of the GlassPay platform.
+- [Refund policy](https://glasspay.app/refund-policy): Policy on payment refunds and disputes.
