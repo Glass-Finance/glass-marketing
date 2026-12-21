@@ -972,9 +972,10 @@ export default function OrganizationAI() {
             fullWidth={false}
             variant="primary"
             size="md"
+            className="inline-flex items-center gap-2 whitespace-nowrap"
           >
             Join Glass
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
           </Button>
         </div>
       </div>

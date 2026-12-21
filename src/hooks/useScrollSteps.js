@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
  *
  * Layout contract (see the .hiw-track / .hiw-pin rules in index.css):
  *   <div ref={trackRef} class="hiw-track">      ← tall; its extra height is the scroll distance
- *     <div class="hiw-pin"> …card… </div>      ← position: sticky, one viewport tall
+ *     <div class="hiw-pin"> …card… </div>      ← sticky at the layout's top inset
  *   </div>
  *
  * While the track scrolls past, the pin stays put and the pinned distance
@@ -35,7 +35,8 @@ export default function useScrollSteps(count) {
       if (rect.top < window.innerHeight * 0.4) setStarted(true);
 
       const pinned = rect.height - (pin ? pin.offsetHeight : window.innerHeight);
-      const scrolled = Math.min(Math.max(-rect.top, 0), Math.max(pinned, 0));
+      const distance = (pin?.getBoundingClientRect().top ?? 0) - rect.top;
+      const scrolled = Math.min(Math.max(distance, 0), Math.max(pinned, 0));
       const next = pinned > 0 ? Math.min(count - 1, Math.floor((scrolled / pinned) * count)) : 0;
       setActive(next);
     };
