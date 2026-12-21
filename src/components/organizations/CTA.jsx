@@ -7,7 +7,7 @@ export default function CTA() {
 
   return (
     <CTASection
-      headline="Bring clarity to your organization finances."
+      headline="Bring clarity to your community finances."
       subtext="Simplify payments. Eliminate follow-ups."
       buttonLabel="Create A Community"
       buttonHoverVariant="magnetic"
