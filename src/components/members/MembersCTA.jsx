@@ -17,8 +17,8 @@ export default function MembersCTA() {
 
   return (
     <CTASection
-      headline="Bring clarity to your community finances."
-      subtext="Pay dues, track your history, and get receipts — all in one place."
+      headline="Bring clarity to your organization finances."
+      subtext="Simplify payments. Eliminate follow-ups."
       buttonLabel={isRedirecting ? "Redirecting…" : "Join A Community"}
       buttonHoverVariant="lift"
       onButtonClick={handleJoin}
