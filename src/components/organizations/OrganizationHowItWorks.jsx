@@ -82,7 +82,7 @@ export default function OrganizationHowItWorks() {
       className="mx-auto w-full max-w-[1216px] px-5 py-[clamp(48px,8vw,104px)]"
       id="how-it-works"
     >
-      <div className="text-center mb-12">
+      <div className="text-center mb-12 max-[761px]:mb-8">
         <div className="mb-5 flex justify-center">
           <span className="inline-flex items-center border border-brand-deep/25 text-brand-deep text-[13px] font-medium px-5 py-2 rounded-full">
             How We Work
@@ -151,7 +151,7 @@ export default function OrganizationHowItWorks() {
         </div>
       </div>
 
-      <div className="mt-16 flex justify-center max-[760px]:mt-20">
+      <div className="mt-16 flex justify-center max-[761px]:mt-10">
         <motion.button
           onClick={onCtaClick}
           whileHover={{ scale: 1.04, y: -2 }}

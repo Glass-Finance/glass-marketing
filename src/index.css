@@ -1289,7 +1289,7 @@ section {
   }
 }
 
-@media (max-width: 760px) {
+@media (width < 761px) and (max-aspect-ratio: 3/4) and (min-height: 480px) {
   .hiw-card {
     aspect-ratio: auto;
     display: grid;
@@ -1358,13 +1358,8 @@ section {
 }
 
 /* ── How it works: scroll-pinned steps ───────────────────────────────────────
-   ADD to src/index.css, anywhere after the existing .hiw-* block.
-
-   .hiw-track is tall; .hiw-pin is sticky inside it and one viewport high, so
-   the card stays put while the track scrolls past. useScrollSteps() turns the
-   scrolled distance into the active step. The extra height of the track
-   (calc below) is the scroll distance: ONE zone of 55svh per step. Raise
-   55svh for a slower, longer pause per step; lower it for quicker steps.
+   .hiw-pin holds the card in place while .hiw-track scrolls past it.
+   useScrollSteps() divides that distance into one 55svh zone per step.
 
    --hiw-nav is the height of the fixed site header, so the pinned card is
    centred in the space BELOW it. Match it to the real header height. */
@@ -1392,10 +1387,29 @@ section {
   width: 100%;
 }
 
-/* Desktop: the card keeps its 1216:587 shape, so on a short window it must
-   shrink to fit the height left under the header (otherwise the pinned card
-   would be cut off). Never wider than its column. */
-@media (min-width: 761px) {
+@media (width < 761px) {
+  .hiw-track {
+    --hiw-nav: 76px;
+    height: auto;
+  }
+
+  /* Keep the scroll distance while sizing the sticky area to the card. */
+  .hiw-track::after {
+    content: "";
+    display: block;
+    height: calc(var(--hiw-steps, 4) * 55vh);
+    height: calc(var(--hiw-steps, 4) * 55svh);
+  }
+
+  .hiw-pin {
+    top: var(--hiw-nav);
+    height: auto;
+    padding: 0;
+  }
+}
+
+/* The horizontal card shrinks to fit under the header on shorter viewports. */
+@media (min-width: 761px), (aspect-ratio > 3/4), (height < 480px) {
   .hiw-pin .hiw-slot {
     width: min(100%, calc((100vh - var(--hiw-nav) - 72px) * 1216 / 587));
     width: min(100%, calc((100svh - var(--hiw-nav) - 72px) * 1216 / 587));
