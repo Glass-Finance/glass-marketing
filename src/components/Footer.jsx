@@ -90,7 +90,7 @@ export default function Footer() {
               centered
             />
             <BlurText
-              text="Start building your Organization."
+              text="Start building your Community."
               delay={120}
               animateBy="words"
               direction="top"
