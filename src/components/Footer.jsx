@@ -5,9 +5,7 @@ import { goToApp } from "../utils/deviceRedirect";
 import { LEGAL_ENTITY_NAME } from "../constants/legal";
 import BlurText from "./ui/BlurText";
 import { LandingCta } from "./ui/LandingCta";
-
-const GLASS_MARK_URL =
-  "https://res.cloudinary.com/ece5jmhy/image/upload/v1797847617/glass-mark.png";
+import GlassMark from "./common/GlassMark";
 
 // Help Centre opens the support chat when Crisp is configured; the mailto
 // href stays as the no-JS / chat-disabled fallback.
@@ -113,14 +111,7 @@ export default function Footer() {
         <div className="mb-9 flex flex-col gap-3 sm:flex-row sm:justify-between sm:gap-6 md:mb-11">
           <div>
             <a href="/" className="mb-3 inline-flex items-center gap-2 no-underline">
-              {/* Contrast and screen blending remove the glass mark's dark export matte. */}
-              <img
-                src={GLASS_MARK_URL}
-                alt=""
-                loading="lazy"
-                decoding="async"
-                className="h-7 w-7 object-contain mix-blend-screen contrast-[1.35]"
-              />
+              <GlassMark className="size-7" />
               <span className="text-[20px] font-bold text-white">Glass</span>
             </a>
             <a

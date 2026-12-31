@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import BlurText from "../ui/BlurText";
 import { cldUrl, cldSrcSet } from "../../lib/cloudinary";
 import { LandingCta } from "../ui/LandingCta";
+import GlassMark from "./GlassMark";
 
 const ICON_WIDTHS = [66, 132, 198];
 const LOGO_WIDTHS = [34, 68, 102];
@@ -36,6 +37,19 @@ const logo = {
   src: cldUrl("glass/cta/ctalogo", { width: 68 }),
   srcSet: cldSrcSet("glass/cta/ctalogo", LOGO_WIDTHS),
 };
+const waves = {
+  src: cldUrl("glass/cta/organizations-waves", { width: 1216 }),
+  srcSet: cldSrcSet("glass/cta/organizations-waves", [640, 960, 1216]),
+  fallback: "/cta/organizations-waves.png",
+};
+const waveArrow = cldUrl("glass/cta/organizations-arrow", { format: "svg" });
+const waveArrowFallback = "/cta/organizations-arrow.svg";
+
+function loadArtworkFallback(image, fallback) {
+  if (image.getAttribute("src") === fallback) return;
+  image.removeAttribute("srcset");
+  image.src = fallback;
+}
 
 /* ─── Icon layout config ───────────────────────────────────────────── */
 const icons = [
@@ -196,6 +210,7 @@ function FloatingIcon({ icon, inView }) {
 
 /* ─── CTASection ───────────────────────────────────────────────────── */
 export default function CTASection({
+  appearance = "floating-icons",
   headline,
   subtext,
   buttonLabel,
@@ -261,30 +276,64 @@ export default function CTASection({
   }, [inView]);
 
   const magnetic = buttonHoverVariant === "magnetic";
+  const withWaves = appearance === "waves";
+  const buttonShadow = withWaves
+    ? "0 4px 20px 2px rgba(255,255,255,0.3)"
+    : "0 4px 20px rgba(0,0,0,0.25)";
 
   return (
     <section ref={sectionRef} className="relative isolate py-14 px-6 overflow-hidden">
       <div
         ref={cardRef}
-        className="max-w-[1140px] mx-auto rounded-3xl overflow-hidden relative bg-brand-navy text-center min-h-[300px] flex flex-col items-center justify-center [padding:clamp(40px,7vw,88px)_clamp(24px,10vw,200px)]"
+        className={`relative mx-auto flex flex-col items-center justify-center overflow-hidden rounded-3xl text-center ${
+          withWaves
+            ? "min-h-[clamp(340px,43.7vw,532px)] max-w-[1217px] bg-[#001f6e] px-6 py-12"
+            : "min-h-[300px] max-w-[1140px] bg-brand-navy [padding:clamp(40px,7vw,88px)_clamp(24px,10vw,200px)]"
+        }`}
       >
-        {icons.map((icon) => (
-          <FloatingIcon key={icon.id} icon={icon} inView={inView} />
-        ))}
+        {withWaves ? (
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+            <img
+              src={waves.src}
+              srcSet={waves.srcSet}
+              sizes="(min-width: 1265px) 1217px, calc(100vw - 48px)"
+              onError={({ currentTarget }) => loadArtworkFallback(currentTarget, waves.fallback)}
+              alt=""
+              width="1216"
+              height="532"
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-cover object-right sm:object-fill"
+            />
+            <div className="absolute inset-0 bg-[linear-gradient(90deg,#001f6e1a_0%,#001f6e_27.034%,#001f6e_60.248%,#001f6e1a_100%)]" />
+          </div>
+        ) : (
+          icons.map((icon) => <FloatingIcon key={icon.id} icon={icon} inView={inView} />)
+        )}
 
-        <div className="mb-[18px] relative z-[5]">
-          <img
-            src={logo.src}
-            srcSet={logo.srcSet}
-            sizes="34px"
-            alt="Glass"
-            className="w-[34px] h-[34px] object-contain opacity-[0.88]"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
+        {withWaves ? (
+          <GlassMark alt="Glass" className="relative z-[5] mb-6 h-[49px] w-[56px]" />
+        ) : (
+          <div className="relative z-[5] mb-[18px]">
+            <img
+              src={logo.src}
+              srcSet={logo.srcSet}
+              sizes="34px"
+              alt="Glass"
+              className="size-[34px] object-contain opacity-[0.88]"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        )}
 
-        <h2 className="text-[clamp(24px,4.5vw,52px)] font-bold text-white leading-[1.1] tracking-[-0.02em] max-w-[580px] mb-3.5 relative z-[5]">
+        <h2
+          className={`relative z-[5] font-bold text-white ${
+            withWaves
+              ? "mb-1 max-w-[838px] text-[clamp(28px,4.6vw,56px)] leading-[1.2]"
+              : "mb-3.5 max-w-[580px] text-[clamp(24px,4.5vw,52px)] leading-[1.1] tracking-[-0.02em]"
+          }`}
+        >
           <BlurText
             text={headline}
             animateBy="words"
@@ -295,7 +344,13 @@ export default function CTASection({
           />
         </h2>
 
-        <p className="text-[clamp(13px,3vw,16px)] text-white/52 mb-9 leading-[1.6] relative z-[5]">
+        <p
+          className={`relative z-[5] ${
+            withWaves
+              ? "mb-6 text-[clamp(14px,1.5vw,18px)] leading-[1.35] text-white/60 [font-family:Outfit,sans-serif]"
+              : "mb-9 text-[clamp(13px,3vw,16px)] leading-[1.6] text-white/52"
+          }`}
+        >
           {subtext}
         </p>
 
@@ -305,9 +360,9 @@ export default function CTASection({
             onClick={onButtonClick}
             loading={buttonDisabled}
             radius="sm"
-            className="relative z-[5]"
+            className={`relative z-[5] ${withWaves ? "h-12! rounded-[2px]! bg-white! px-6! text-sm!" : ""}`}
             style={{
-              boxShadow: "0 4px 20px rgba(0,0,0,0.25)",
+              boxShadow: buttonShadow,
               transition: "transform 0.18s cubic-bezier(0.22,1,0.36,1), box-shadow 0.18s ease",
             }}
             onMouseMove={(e) => {
@@ -323,7 +378,7 @@ export default function CTASection({
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.transform = "translate(0,0) scale(1)";
-              e.currentTarget.style.boxShadow = "0 4px 20px rgba(0,0,0,0.25)";
+              e.currentTarget.style.boxShadow = buttonShadow;
             }}
           >
             {buttonLabel}
@@ -336,7 +391,19 @@ export default function CTASection({
               }}
               className="inline-flex items-center"
             >
-              <ArrowRight className="w-4 h-4" />
+              {withWaves ? (
+                <img
+                  src={waveArrow}
+                  onError={({ currentTarget }) =>
+                    loadArtworkFallback(currentTarget, waveArrowFallback)
+                  }
+                  alt=""
+                  width="16"
+                  height="16"
+                />
+              ) : (
+                <ArrowRight className="size-4" aria-hidden="true" />
+              )}
             </motion.span>
           </LandingCta>
         ) : (
