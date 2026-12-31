@@ -1134,6 +1134,19 @@ section {
     opacity 0.4s;
 }
 
+.hiw-card--members::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--hiw-auto-pay-bg) center / cover no-repeat;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.hiw-card--members:has(> .hiw-scene--auto-pay.is-active)::before {
+  opacity: 1;
+}
+
 /* ── scenes: stacked, one visible ── */
 
 .hiw-scene {
@@ -1181,7 +1194,7 @@ section {
   font-size: 2.63cqw;
   font-weight: 600;
   line-height: 1.25;
-  color: #e6def2;
+  color: #fff;
   white-space: nowrap;
 }
 
@@ -1229,6 +1242,37 @@ section {
   height: 100%;
   object-fit: cover;
   object-position: left top;
+}
+
+.hiw-scene--auto-pay .hiw-info {
+  top: 52.3%;
+}
+
+.hiw-scene--auto-pay h3 {
+  width: 36.76cqw;
+  white-space: normal;
+}
+
+.hiw-scene--auto-pay .hiw-ico {
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+}
+
+.hiw-scene--auto-pay .hiw-ico img {
+  width: 27.083%;
+  height: auto;
+}
+
+.hiw-scene--auto-pay .hiw-frame {
+  border-radius: 12px;
+  backdrop-filter: blur(4px);
+}
+
+.hiw-scene--auto-pay .hiw-screen {
+  border-radius: 0;
+  box-shadow: none;
 }
 
 /* ── the entrance sequence, when a scene becomes active ── */
@@ -1288,6 +1332,10 @@ section {
   .hiw-scene {
     transition: none !important;
   }
+
+  .hiw-card--members::before {
+    transition: none;
+  }
 }
 
 @media (width < 761px) and (max-aspect-ratio: 3/4) and (min-height: 480px) {
@@ -1325,6 +1373,10 @@ section {
        overflow the panel (the desktop nowrap stays). */
     white-space: normal;
     min-width: 0;
+  }
+
+  .hiw-scene--auto-pay h3 {
+    width: auto;
   }
 
   /* The desktop line breaks come from separate .hiw-ln blocks. On mobile,

@@ -2,6 +2,7 @@ import { useNavigate } from "react-router-dom";
 import { motion } from "motion/react";
 import { goToApp } from "../../utils/deviceRedirect";
 import useScrollSteps from "../../hooks/useScrollSteps";
+import { cldUrl } from "../../lib/cloudinary";
 
 // ── How it works (members) ─────────────────────────────────────────────────
 // ONE purple card that walks through the steps. Each step is a "scene"
@@ -55,21 +56,21 @@ const STEPS = [
     screenPos: { left: "4.660%", top: "4.240%", width: "90.680%", height: "87.279%" },
   },
   {
-    ix: "1.97%",
-    ar: "496/480",
+    className: "hiw-scene--auto-pay",
+    ix: "3.454%",
+    ar: "1047/456",
     dir: "1",
-    radius: "4px",
-    lines: ["Create Your Payment Plan"],
-    icon: "/hiw/m-icon-3.svg",
-    screen: "/hiw/m-step-3.webp",
-    screenAlt:
-      "The Create Payment Plan form with plan name, description, amount per member and frequency fields",
-    framePos: { left: "52.385%", top: "5.111%", width: "44.819%", height: "89.779%" },
-    screenPos: { left: "4.404%", top: "4.554%", width: "91.193%", height: "91.082%" },
+    lines: ["Automate Your Dues. Never Miss A Payment."],
+    icon: cldUrl("glass/hiw/member-auto-pay-icon", { format: "svg" }),
+    screen: cldUrl("glass/hiw/member-auto-pay", { quality: "auto:best" }),
+    screenAlt: "An ₦8,500 monthly Annual Hackathon Fee with Auto-Pay turned on",
+    framePos: { left: "50%", top: "31.973%", width: "45.230%", height: "45.424%" },
+    screenPos: { left: "4.364%", top: "9.001%", width: "91.273%", height: "81.998%" },
   },
 ];
 
 const COUNT = STEPS.length;
+const AUTO_PAY_BACKGROUND = cldUrl("glass/hiw/member-auto-pay-background");
 
 export default function MemberHowItWorks() {
   const navigate = useNavigate();
@@ -106,15 +107,16 @@ export default function MemberHowItWorks() {
         <div className="hiw-pin">
           <div className="hiw-slot">
             <div
-              className={`hiw-card${started ? " is-in" : ""}`}
+              className={`hiw-card hiw-card--members${started ? " is-in" : ""}`}
               role="group"
               aria-roledescription="carousel"
               aria-label={`How it works, step ${active + 1} of ${COUNT}`}
+              style={{ "--hiw-auto-pay-bg": `url("${AUTO_PAY_BACKGROUND}")` }}
             >
               {STEPS.map((step, i) => (
                 <article
                   key={step.screen}
-                  className={`hiw-scene${started && i === active ? " is-active" : ""}`}
+                  className={`hiw-scene${step.className ? ` ${step.className}` : ""}${started && i === active ? " is-active" : ""}`}
                   role="group"
                   aria-roledescription="slide"
                   aria-label={`${i + 1} of ${COUNT}`}
@@ -130,7 +132,7 @@ export default function MemberHowItWorks() {
                     <div className="hiw-ico">
                       <img src={step.icon} alt="" width="72" height="72" aria-hidden="true" />
                     </div>
-                    <h3>
+                    <h3 aria-label={step.lines.join(" ")}>
                       {step.lines.map((line) => (
                         <span key={line} className="hiw-ln">
                           <span>{line}</span>
