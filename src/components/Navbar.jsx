@@ -144,15 +144,14 @@ export default function Navbar() {
             smear; scrolling only deepens the tint to black/80 plus a soft
             shadow, which is enough to keep the white nav text legible over
             lighter sections without hiding what's behind it. The mobile
-            menu lives inside this shell too — the pill grows into the panel
-            instead of a second card opening under it — so the shell clips
-            to its corners. The collapsed shell uses the pill exception;
-            when expanded it uses the documented 16px radius. An open menu covers the whole panel, so it goes
-            solid black — even at black/95 the white page behind it lifted
+            menu lives inside this shell too. Its corner radius stays at
+            half the header height as the shell extends downward.
+            An open menu covers the whole panel, so it goes solid black.
+            Even at black/95 the white page behind it lifted
             the panel to gray and ghosted the copy through the links and
             buttons. ── */}
         <div
-          className={`mx-3 sm:mx-6 lg:mx-auto lg:w-fit max-w-[1280px] overflow-hidden ${menuOpen ? "rounded-g-4" : "rounded-full"} transition-all duration-300 ${
+          className={`mx-3 sm:mx-6 lg:mx-auto lg:w-fit max-w-[1280px] overflow-hidden rounded-[29px] sm:rounded-[32px] lg:rounded-full transition-[background-color,box-shadow] duration-300 motion-reduce:transition-none ${
             scrolled || menuOpen ? "shadow-[0_8px_32px_rgba(0,0,0,0.35)]" : "shadow-none"
           } ${menuOpen ? "bg-black" : scrolled ? "bg-black/80" : "bg-transparent"}`}
         >
@@ -257,22 +256,18 @@ export default function Navbar() {
             </div>
           </div>
 
-          {/* ── Mobile/tablet menu — expands inside the pill shell above, so
-              the navbar container itself grows into the panel (one
-              component, postra/marloden-style) instead of a second card
-              popping open underneath it. AnimatePresence drives the 0 → auto
-              height; the shell's overflow-hidden clips it to the corners. ── */}
+          {/* The menu grows from zero height inside the fixed navbar shell. */}
           <AnimatePresence initial={false}>
             {menuOpen && (
               <motion.div
                 key="mobile-menu"
                 className="lg:hidden overflow-hidden"
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: "auto", opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
+                initial={{ height: 0 }}
+                animate={{ height: "auto" }}
+                exit={{ height: 0 }}
                 transition={{ duration: reduce ? 0 : 0.36, ease: [0.32, 0.72, 0, 1] }}
               >
-                <div className="px-4 sm:px-5 pt-2 pb-5 space-y-4">
+                <div className="max-h-[calc(100dvh-74px)] overflow-y-auto overscroll-contain px-4 sm:max-h-[calc(100dvh-84px)] sm:px-5 pt-2 pb-5 space-y-4">
                   {/* Toggle lives here on true mobile (<640px) where the
                       header has no room for it inline — inline-flex on
                       ViewToggle keeps it sized to content, centered here
