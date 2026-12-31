@@ -200,14 +200,12 @@ function FeatureCard({ Icon, iconPx = 30, title, desc, illustration, entryDelay,
       onMouseMove={onMouseMove}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
-      // overflow-clip (not -hidden): hidden makes this a scroll container, which zeroes the
-      // aspect-ratio box's automatic min-height, so it could never grow to fit its content.
-      // w-full: a stretched item with aspect-ratio and `width:auto` would otherwise derive
-      // its width from the stretched height and overflow its grid column on narrow screens.
-      className="relative flex w-full min-w-0 flex-col self-stretch overflow-clip rounded-[4px] bg-white/60 cursor-default will-change-transform"
+      // Small cards use their contents to size the layout, including the
+      // space reserved below the copy for the bottom-anchored artwork.
+      className="relative flex w-full min-w-0 flex-col self-stretch overflow-clip rounded-[4px] bg-white/60 cursor-default will-change-transform md:aspect-[var(--solution-card-ratio)]"
       style={{
         containerType: "inline-size",
-        aspectRatio: `${CARD_W} / ${CARD_H}`,
+        "--solution-card-ratio": `${CARD_W} / ${CARD_H}`,
         // `backwards`, not `forwards`: a forwards fill would keep overriding the
         // inline transform the tilt hook writes, freezing the hover effect.
         animation: `glassCardIn 0.65s cubic-bezier(0.22,1,0.36,1) ${entryDelay}ms backwards`,
@@ -224,7 +222,7 @@ function FeatureCard({ Icon, iconPx = 30, title, desc, illustration, entryDelay,
 
       {/* Icon ring + text */}
       <div
-        className="landing-card-padding relative z-10 flex items-start"
+        className="landing-card-padding relative z-10 flex items-start max-md:shrink-0"
         style={{ gap: fluid(24, 12), paddingBottom: 0 }}
       >
         <span

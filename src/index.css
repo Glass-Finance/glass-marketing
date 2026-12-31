@@ -1410,6 +1410,14 @@ section {
     transform: translateY(30px);
   }
 
+  .hiw-scene--create-community {
+    gap: 36px;
+  }
+
+  .hiw-scene--create-community .hiw-info {
+    gap: 16px;
+  }
+
   .hiw-scene--create-community .hiw-frame {
     /* Extend the mockup past the card edge so the existing mask crops it. */
     margin-inline-start: 48px;

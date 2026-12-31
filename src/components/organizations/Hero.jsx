@@ -93,6 +93,13 @@ export default function Hero() {
         .hero-wave-bg { animation: none !important; transform: scale(1.06) !important; will-change: auto !important; }
         .hero-blur-blobs { display: none !important; }
       }
+      @media (width < 640px) {
+        /* Clip out the baked frame (white in the MP4) so the same
+           translucent CSS frame surrounds both video formats. */
+        .hero-dashboard-video {
+          clip-path: inset(3.75% 2.8% 0 round 3px 3px 0 0);
+        }
+      }
     `}</style>
       <section className="relative overflow-hidden pt-[107px] sm:pt-[120px] xl:max-h-[979px]">
         <div
@@ -202,9 +209,9 @@ export default function Hero() {
 
         <Reveal variant="up" delay={360}>
           <div className="landing-container relative z-10">
-            <div className="mx-auto bg-[#141331] aspect-[4/3] w-full max-w-[520px] overflow-hidden rounded-[8px] sm:aspect-[16/10] sm:max-w-[1010px] sm:rounded-[24px] xl:aspect-[1010/1081]">
+            <div className="mx-auto bg-[#ffffff33] sm:bg-[#141331] aspect-[4/3] w-full max-w-[520px] overflow-hidden rounded-[8px] sm:aspect-[16/10] sm:max-w-[1010px] sm:rounded-[24px] xl:aspect-[1010/1081]">
               <video
-                className="block h-full w-full rounded-[8px] object-cover object-top xl:rounded-[12px]"
+                className="hero-dashboard-video block h-full w-full rounded-[8px] object-cover object-top xl:rounded-[12px]"
                 ref={videoRef}
                 poster={dashboardPoster}
                 muted
