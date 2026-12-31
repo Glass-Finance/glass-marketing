@@ -1,11 +1,9 @@
 /**
- * Icons for the "our solution" cards, traced 1:1 from the Figma frames
- * (30x30 glyphs, 2px strokes). They paint with `currentColor`, so the colour
- * comes from the parent (SolutionSection sets Figma's #002FA7).
- *
- * Vector on purpose: crisp at any DPR and no Cloudinary round-trip for a 30px glyph.
- * The old raster "glass/icon/frame-*" ids are no longer used by the solution cards.
+ * Icons for the "our solution" cards. Inline glyphs inherit the ring's colour
+ * from SolutionSection. The member management glyph is a Figma SVG export.
  */
+
+import { cldUrl } from "../../lib/cloudinary";
 
 export function RecurringIcon(props) {
   return (
@@ -40,24 +38,15 @@ export function HistoryIcon(props) {
   );
 }
 
-export function ContributionIcon(props) {
+export function MemberManagementIcon(props) {
   return (
-    <svg viewBox="661 453 30 30" fill="none" aria-hidden="true" focusable="false" {...props}>
-      <path
-        d="M669.75 478H682.25M672.25 473V478M679.75 473V478M664.75 459.25C664.75 458.918 664.882 458.601 665.116 458.366C665.351 458.132 665.668 458 666 458H686C686.332 458 686.649 458.132 686.884 458.366C687.118 458.601 687.25 458.918 687.25 459.25V471.75C687.25 472.082 687.118 472.399 686.884 472.634C686.649 472.868 686.332 473 686 473H666C665.668 473 665.351 472.868 665.116 472.634C664.882 472.399 664.75 472.082 664.75 471.75V459.25Z"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M671 468L674.75 464.25L677.25 466.75L681 463"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+    <img
+      src={cldUrl("glass/solution/org-member-management-icon", { format: "svg" })}
+      alt=""
+      width="32"
+      height="32"
+      {...props}
+    />
   );
 }
 

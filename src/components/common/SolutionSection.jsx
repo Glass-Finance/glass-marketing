@@ -188,10 +188,11 @@ function Desc({ lines }) {
 }
 
 // ─── Feature card ─────────────────────────────────────────────────────────────
-function FeatureCard({ Icon, title, desc, illustration, entryDelay, v }) {
+function FeatureCard({ Icon, iconPx = 30, title, desc, illustration, entryDelay, v }) {
   const { cardRef, sheenRef, onMouseMove, onMouseEnter, onMouseLeave } = useTilt(14);
   const lines = Array.isArray(desc) ? desc : [desc];
   const ring = fluid(64, 44);
+  const visibleHeight = illustration.visibleHeight ?? illustration.h;
 
   return (
     <div
@@ -230,7 +231,7 @@ function FeatureCard({ Icon, title, desc, illustration, entryDelay, v }) {
           className="flex flex-none items-center justify-center rounded-full border border-black/10 text-[#002FA7]"
           style={{ width: ring, height: ring }}
         >
-          <Icon style={{ width: fluid(30, 20), height: fluid(30, 20) }} />
+          <Icon style={{ width: fluid(iconPx, 20), height: fluid(iconPx, 20) }} />
         </span>
         <div className="min-w-0 flex-1">
           <h3
@@ -265,7 +266,7 @@ function FeatureCard({ Icon, title, desc, illustration, entryDelay, v }) {
           marginTop: fluid(24, 16),
           marginLeft: fluid(24, 16),
           marginRight: fluid(30, 16),
-          minHeight: cq(illustration.h + 16),
+          minHeight: cq(visibleHeight + 16),
           backgroundImage: PANEL_BG,
         }}
       >
@@ -286,10 +287,11 @@ function FeatureCard({ Icon, title, desc, illustration, entryDelay, v }) {
 
       {/* Artwork — positioned by its Figma offsets as a % of card width */}
       <div
-        className="absolute bottom-0 z-10 select-none"
+        className="absolute z-10 select-none"
         style={{
           left: `${+((illustration.left / CARD_W) * 100).toFixed(3)}%`,
           width: `${+((illustration.w / CARD_W) * 100).toFixed(3)}%`,
+          bottom: cq(visibleHeight - illustration.h),
         }}
       >
         <CloudAspectImage
@@ -297,7 +299,7 @@ function FeatureCard({ Icon, title, desc, illustration, entryDelay, v }) {
           width={illustration.width}
           aspectRatio={`${illustration.w} / ${illustration.h}`}
           sizes="(min-width: 1140px) 480px, (min-width: 768px) 42vw, 90vw"
-          alt={title}
+          alt={illustration.alt ?? title}
           draggable={false}
           loading="lazy"
         />
@@ -364,16 +366,8 @@ export default function SolutionSection({
 
           {/* ── Cards (Figma gap: 24px) ── */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {features.map(({ Icon, title, desc, illustration }, i) => (
-              <FeatureCard
-                key={title}
-                Icon={Icon}
-                title={title}
-                desc={desc}
-                illustration={illustration}
-                entryDelay={200 + i * 120}
-                v={v}
-              />
+            {features.map((feature, i) => (
+              <FeatureCard key={feature.title} {...feature} entryDelay={200 + i * 120} v={v} />
             ))}
           </div>
         </div>

@@ -3,26 +3,28 @@ import {
   RecurringIcon,
   OutstandingIcon,
   HistoryIcon,
-  ContributionIcon,
+  MemberManagementIcon,
 } from "../common/SolutionIcons";
 
 // Copy, icons and artwork follow the Figma "organizations" solution frame.
 //
-// illustration: { publicId, width, left, w, h }
-//   width  – pixel width of the uploaded PNG (drives the srcSet)
+// illustration: { publicId, width, left, w, h, visibleHeight? }
+//   width  – Cloudinary delivery width (drives the srcSet)
 //   left/w/h – the artwork's box in Figma px on a 592-wide card (bottom-anchored)
-// Upload the PNGs from /solution-assets as glass/solution/<publicId tail>.
+//   visibleHeight – where the card's bottom edge clips the artwork
 const features = [
   {
     Icon: RecurringIcon,
     title: "Set Up Recurring Payment Plans",
     desc: ["Set up recurring dues and let Glass handle", "scheduled collections."],
     illustration: {
-      publicId: "glass/solution/org-recurring-plans",
-      width: 686,
-      left: 129,
-      w: 343,
-      h: 223,
+      publicId: "glass/solution/org-recurring-plans-review",
+      width: 884,
+      left: 78,
+      w: 435.5,
+      h: 418.4,
+      visibleHeight: 222,
+      alt: "The Create Payment Plan review screen showing a recurring monthly dues plan",
     },
   },
   {
@@ -53,15 +55,18 @@ const features = [
     },
   },
   {
-    Icon: ContributionIcon,
-    title: "Built for Every Contribution",
-    desc: ["Create recurring plans for regular dues or one-", "time plans for any specific need."],
+    Icon: MemberManagementIcon,
+    iconPx: 32,
+    title: "Manage All Your Members in One Place",
+    desc: ["Organise your members, access their details and", "manage their payment obligations."],
     illustration: {
-      publicId: "glass/solution/org-contribution-types",
-      width: 980,
-      left: 49,
-      w: 490,
-      h: 225,
+      publicId: "glass/solution/org-member-management",
+      width: 956,
+      left: 60.2,
+      w: 471.6,
+      h: 437.1,
+      visibleHeight: 220,
+      alt: "The Members dashboard with member counts, a search bar, and payment status filters",
     },
   },
 ];
