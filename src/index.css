@@ -1068,7 +1068,8 @@ section {
 @media (max-width: 560px) {
   .st-banner {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    text-align: center;
   }
 }
 
