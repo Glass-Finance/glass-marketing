@@ -78,10 +78,10 @@ export default function WhyGlass() {
   }, []);
 
   return (
-    <section id="faq" className="relative isolate py-20 md:py-28 overflow-hidden">
-      <div className="max-w-[1140px] mx-auto px-6 relative z-10">
+    <section id="faq" className="landing-section relative isolate overflow-hidden">
+      <div className="landing-container relative z-10">
         {/* ── Header ── */}
-        <div className="text-center mb-14">
+        <div className="landing-heading-gap text-center">
           {/* Badge */}
           <div className="mb-6">
             <span className="inline-flex items-center border border-[#1C2B8A]/25 text-[#1C2B8A] text-[13px] font-medium px-5 py-2 rounded-full">
@@ -101,14 +101,14 @@ export default function WhyGlass() {
             />
           </h2>
 
-          <p className="text-[16px] text-[#9099b2] max-w-[640px] mx-auto leading-relaxed text-center">
+          <p className="text-[16px] text-slate-600 max-w-[640px] mx-auto leading-relaxed text-center">
             Everything you need to know about using Glass, from setting up dues to tracking payments
             and ensuring full transparency.
           </p>
         </div>
 
         {/* ── Accordion ── */}
-        <div className="max-w-[860px] mx-auto mb-14">
+        <div className="mx-auto mb-12">
           {faqs.map((faq, i) => (
             <div
               key={faq.q}
@@ -116,7 +116,8 @@ export default function WhyGlass() {
               className="bg-white/60 border-[#E0E0EB] rounded-xl mb-3 overflow-hidden border shadow-[0_2px_10px_rgba(15,29,110,0.06)] transition-all duration-300"
             >
               <button
-                className="w-full flex items-center gap-4 px-6 py-5 text-left bg-transparent border-none cursor-pointer"
+                className="w-full flex items-center gap-4 px-[var(--landing-card-padding)] py-5 text-left bg-transparent border-none cursor-pointer"
+                aria-expanded={open === i}
                 onClick={() => setOpen(open === i ? null : i)}
               >
                 <div

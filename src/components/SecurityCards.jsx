@@ -276,14 +276,14 @@ export default function SecurityCards({ showTribuneBanner = false }) {
   }, []);
 
   return (
-    <section ref={rootRef} className="mx-auto max-w-[1240px] px-6 py-[72px] md:py-14" id="security">
+    <section ref={rootRef} className="landing-container landing-section" id="security">
       {/* ── Header ── */}
       <header className="text-center">
-        <span className="st-pill">Security &amp; Trust</span>
-        <h2 className="mx-auto mb-4 mt-7 max-w-[900px] text-[clamp(34px,6vw,64px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#0a1a6e]">
+        <span className="st-pill landing-label">Security &amp; Trust</span>
+        <h2 className="mx-auto mb-3 mt-[var(--landing-label-gap)] max-w-[900px] text-[clamp(34px,6vw,64px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#0a1a6e]">
           Security for your peace of mind
         </h2>
-        <p className="st-sub">
+        <p className="st-sub landing-body">
           Clear payment terms, data rights, and encryption for sensitive fields.
         </p>
       </header>

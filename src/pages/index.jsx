@@ -41,7 +41,7 @@ export default function OrganizationsHome() {
   }, [location.hash]);
 
   return (
-    <div>
+    <div className="landing">
       {/* <PageGlow /> */}
       <Navbar />
       <Hero />

@@ -3,9 +3,10 @@ import { goToApp } from "../../utils/deviceRedirect";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "../Reveal";
 import { motion } from "motion/react";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { cldUrl, cldVideoUrl } from "../../lib/cloudinary";
 import { LandingCta } from "../ui/LandingCta";
+import dashboardPoster from "../../assets/solution/org-recurring-plans.png";
 
 // Previously `const waveBg = "/hero.webp"` — a raw path into the public/
 // folder that bypassed Vite's asset pipeline entirely and was silently
@@ -19,6 +20,35 @@ const dashboardVideoMp4 = cldVideoUrl("glass/hero/dashboard-animation", { format
 // ─── Hero ─────────────────────────────────────────────────────────────────────
 export default function Hero() {
   const navigate = useNavigate();
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = !("IntersectionObserver" in window);
+    function updatePlayback() {
+      if (visible && !reduced.matches && !document.hidden) {
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    }
+    const observer = visible
+      ? null
+      : new IntersectionObserver(([entry]) => {
+          visible = entry.isIntersecting;
+          updatePlayback();
+        });
+    observer?.observe(video);
+    reduced.addEventListener("change", updatePlayback);
+    document.addEventListener("visibilitychange", updatePlayback);
+    updatePlayback();
+    return () => {
+      observer?.disconnect();
+      reduced.removeEventListener("change", updatePlayback);
+      document.removeEventListener("visibilitychange", updatePlayback);
+    };
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -64,7 +94,7 @@ export default function Hero() {
         .hero-blur-blobs { display: none !important; }
       }
     `}</style>
-      <section className="relative overflow-hidden pt-[107px] sm:pt-[120px] xl:h-[979px]">
+      <section className="relative overflow-hidden pt-[107px] sm:pt-[120px] xl:max-h-[979px]">
         <div
           className="hero-wave-bg absolute inset-0 w-full h-full"
           style={{
@@ -119,17 +149,17 @@ export default function Hero() {
         </div>
 
         <div
-          className="relative z-10 w-full max-w-[1200px] mx-auto text-center px-6 pb-[65px] sm:pb-8"
+          className="relative z-10 landing-container text-center pb-8 sm:pb-8"
           style={{ fontFamily: "Inter,-apple-system,sans-serif" }}
         >
           <Reveal variant="up" delay={80}>
-            <h1 className="mx-auto mb-7 max-w-[1100px] text-center text-[clamp(30px,6vw,64px)] font-bold leading-[1.25] tracking-tight text-white sm:mb-8 md:whitespace-nowrap md:text-[clamp(36px,5vw,64px)]">
+            <h1 className="mx-auto mb-7 max-w-[1100px] text-center text-[clamp(30px,6vw,64px)] font-bold leading-[1.25] tracking-tight text-white sm:mb-8 md:text-[clamp(36px,5vw,64px)]">
               Collect dues. Track payments.
-              <br className="hidden md:block" /> Manage members.
+              <br className="hidden lg:block" /> Manage members.
             </h1>
           </Reveal>
           <Reveal variant="up" delay={160}>
-            <p className="mx-auto mb-8 max-w-[760px] text-[16px] leading-[1.25] text-white/70 sm:mb-10 sm:text-[18px] sm:leading-relaxed">
+            <p className="mx-auto mb-8 max-w-[760px] landing-body text-[16px] leading-6 text-white/70 sm:mb-10 sm:text-[18px] sm:leading-relaxed">
               Give your community a simpler way to manage contributions. Create payment plans, keep
               member records organised, and see who has paid without chasing transfers or updating
               spreadsheets.
@@ -171,11 +201,12 @@ export default function Hero() {
         </div>
 
         <Reveal variant="up" delay={360}>
-          <div className="relative z-10 w-full px-4 sm:px-8 pb-0 xl:translate-y-[35px]">
-            <div className="mx-auto aspect-[7/4] w-full max-w-[520px] overflow-hidden rounded-[8px] sm:aspect-[16/10] sm:max-w-[1010px] sm:rounded-[24px] xl:aspect-[1010/1081]">
+          <div className="landing-container relative z-10">
+            <div className="mx-auto bg-[#141331] aspect-[4/3] w-full max-w-[520px] overflow-hidden rounded-[8px] sm:aspect-[16/10] sm:max-w-[1010px] sm:rounded-[24px] xl:aspect-[1010/1081]">
               <video
                 className="block h-full w-full rounded-[8px] object-cover object-top xl:rounded-[12px]"
-                autoPlay
+                ref={videoRef}
+                poster={dashboardPoster}
                 muted
                 loop
                 playsInline

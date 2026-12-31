@@ -224,8 +224,8 @@ function FeatureCard({ Icon, iconPx = 30, title, desc, illustration, entryDelay,
 
       {/* Icon ring + text */}
       <div
-        className="relative z-10 flex items-start"
-        style={{ padding: `${fluid(32, 20)} ${fluid(24, 16)} 0`, gap: fluid(24, 12) }}
+        className="landing-card-padding relative z-10 flex items-start"
+        style={{ gap: fluid(24, 12), paddingBottom: 0 }}
       >
         <span
           className="flex flex-none items-center justify-center rounded-full border border-black/10 text-[#002FA7]"
@@ -236,7 +236,7 @@ function FeatureCard({ Icon, iconPx = 30, title, desc, illustration, entryDelay,
         <div className="min-w-0 flex-1">
           <h3
             className="sol-title m-0 font-semibold text-[#001F6E]"
-            style={{ fontSize: fluid(v.titlePx, 16), lineHeight: v.titleLH }}
+            style={{ "--solution-title-size": fluid(v.titlePx, 16), "--solution-title-leading": v.titleLH }}
           >
             {title}
           </h3>
@@ -244,8 +244,8 @@ function FeatureCard({ Icon, iconPx = 30, title, desc, illustration, entryDelay,
             className="m-0"
             style={{
               marginTop: fluid(v.descGap, 2),
-              fontSize: fluid(18, 14),
-              lineHeight: v.descLH,
+              "--solution-description-size": fluid(18, 14),
+              "--solution-description-leading": v.descLH,
               letterSpacing: v.descTracking,
               color: v.descColor,
             }}
@@ -335,11 +335,11 @@ export default function SolutionSection({
       }
     `}</style>
 
-      <section className="py-20 md:py-28 relative isolate" id="solution">
-        <div className="max-w-[1140px] mx-auto px-6 relative z-30">
+      <section className="landing-section relative isolate" id="solution">
+        <div className="landing-container relative z-30">
           {/* ── Header — BlurText on all three elements ── */}
-          <div className="text-center mb-12">
-            <div className="mb-5 flex justify-center">
+          <div className="landing-heading-gap text-center">
+            <div className="landing-label-gap flex justify-center">
               <span className="inline-flex items-center border border-brand-deep/25 text-brand-deep text-[13px] font-medium px-5 py-2 rounded-full">
                 {badge}
               </span>
@@ -357,7 +357,7 @@ export default function SolutionSection({
             </h2>
 
             <p
-              className="text-[clamp(15px,2vw,17px)] text-black/60 mx-auto leading-[1.7]"
+              className="text-[clamp(15px,2vw,17px)] landing-body text-black/60 mx-auto leading-[1.7]"
               style={{ maxWidth: subtextMaxWidth }}
             >
               {subtext}
@@ -365,7 +365,7 @@ export default function SolutionSection({
           </div>
 
           {/* ── Cards (Figma gap: 24px) ── */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="landing-card-gap grid grid-cols-1 md:grid-cols-2">
             {features.map((feature, i) => (
               <FeatureCard key={feature.title} {...feature} entryDelay={200 + i * 120} v={v} />
             ))}

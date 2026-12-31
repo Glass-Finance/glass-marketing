@@ -17,10 +17,10 @@ export default function MembersCTA() {
 
   return (
     <CTASection
-      headline="Bring clarity to your organization finances."
+      appearance="waves"
+      headline="Bring clarity to your organizational finances."
       subtext="Simplify payments. Eliminate follow-ups."
       buttonLabel={isRedirecting ? "Redirecting…" : "Join A Community"}
-      buttonHoverVariant="lift"
       onButtonClick={handleJoin}
       buttonDisabled={isRedirecting}
     />

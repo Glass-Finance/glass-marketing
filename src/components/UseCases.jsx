@@ -270,7 +270,7 @@ export default function UseCases() {
     <section
       ref={sectionRef}
       id="use-cases"
-      className="pt-20 pb-0 md:pt-28 relative isolate overflow-hidden"
+      className="landing-section relative isolate overflow-hidden"
       onFocus={handleFocus}
       onBlur={handleBlur}
     >
@@ -287,10 +287,10 @@ export default function UseCases() {
         }
       `}</style>
 
-      <div className="max-w-[1140px] mx-auto px-6 relative z-10">
+      <div className="landing-container relative z-10">
         {/* ── Header — centered, original sizing (uniform with other sections) ── */}
-        <div className={`${enter} text-center mb-14`} style={{ animationDelay: "0ms" }}>
-          <div className="mb-5 flex justify-center">
+        <div className={`${enter} landing-heading-gap text-center`} style={{ animationDelay: "0ms" }}>
+          <div className="landing-label-gap flex justify-center">
             <span className="inline-flex items-center border border-[#1C2B8A]/25 text-[#1C2B8A] text-[13px] font-medium px-5 py-2 rounded-full">
               Use Cases
             </span>
@@ -308,7 +308,7 @@ export default function UseCases() {
             </h2>
           </div>
           <div className="flex justify-center">
-            <p className="text-[clamp(15px,2vw,17px)] text-black/60 max-w-[700px] leading-[1.7] text-center">
+            <p className="landing-body text-[clamp(15px,2vw,17px)] text-black/60 max-w-[700px] leading-[1.7] text-center">
               Whether you run a small club or a national association, Glass scales with you.
             </p>
           </div>

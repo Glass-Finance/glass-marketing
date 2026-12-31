@@ -19,7 +19,7 @@ export default function MembersHome() {
     path: "/members",
   });
   return (
-    <div className="bg-white">
+    <div className="landing bg-white">
       <PageGlow />
       <Navbar />
       <MembersHero />

@@ -68,7 +68,7 @@ export default function MembersHero() {
     `}</style>
       <section
         ref={sectionRef}
-        className="relative min-h-screen flex flex-col pt-[68px] overflow-hidden lg:justify-center"
+        className="relative lg:min-h-svh flex flex-col pt-[68px] overflow-hidden lg:justify-center"
       >
         <div
           className="hero-wave-bg absolute inset-0 w-full h-full"
@@ -100,32 +100,34 @@ export default function MembersHero() {
             composition at that size, not a wrong number. Tablet now uses
             the stacked mobile layout below instead, same as phones -- true
             side-by-side only kicks in at real desktop/laptop widths. */}
-        <div className="hidden lg:flex relative z-10 w-full max-w-[1280px] mx-auto px-8 lg:px-16 gap-6 lg:gap-10 min-h-[calc(100vh-68px)] flex-row items-center">
+        <div className="hidden lg:flex relative z-10 landing-container gap-6 lg:gap-10 flex-row items-center">
           <div
             ref={containerRef}
-            className="flex flex-col justify-start pt-8 w-[45%] flex-shrink-0 relative -mt-[60px]"
+            className="flex flex-col justify-start py-8 w-[45%] flex-shrink-0 relative"
           >
-            <div className="text-[clamp(38px,5.8vw,62px)] font-bold leading-[1.05] tracking-[-0.03em] mb-0.5">
-              <BlurText
-                text="Pay Your Dues"
-                delay={80}
-                animateBy="words"
-                direction="top"
-                stepDuration={0.36}
-                className="text-white block"
-              />
-            </div>
+            <h1 aria-label="Pay Your Dues Effortlessly">
+              <span className="block text-[clamp(38px,5.8vw,62px)] font-bold leading-[1.05] tracking-[-0.03em] mb-0.5">
+                <BlurText
+                  text="Pay Your Dues"
+                  delay={80}
+                  animateBy="words"
+                  direction="top"
+                  stepDuration={0.36}
+                  className="text-white block"
+                />
+              </span>
 
-            <div className="mb-6 text-white text-[clamp(38px,5.8vw,62px)] font-bold leading-[1.05] tracking-[-0.03em]">
-              <BlurText
-                text="Effortlessly"
-                delay={400}
-                animateBy="words"
-                direction="top"
-                stepDuration={0.42}
-                className="block"
-              />
-            </div>
+              <span className="block mb-6 text-white text-[clamp(38px,5.8vw,62px)] font-bold leading-[1.05] tracking-[-0.03em]">
+                <BlurText
+                  text="Effortlessly"
+                  delay={400}
+                  animateBy="words"
+                  direction="top"
+                  stepDuration={0.42}
+                  className="block"
+                />
+              </span>
+            </h1>
 
             <div className="mb-8 max-w-[420px]">
               <VariableProximity
@@ -184,7 +186,7 @@ export default function MembersHero() {
                 ease: [0.22, 1, 0.36, 1],
                 delay: 0.25,
               }}
-              className="w-full -ml-[60px] relative"
+              className="w-full relative"
             >
               <ScaledPhoneHeroDemo className="relative block" maxWidth={560} />
             </motion.div>
@@ -199,28 +201,30 @@ export default function MembersHero() {
             headline doesn't balloon at tablet widths, and the phone is
             capped in PhoneHeroDemo (CENTERED_SCREEN_MAX_PX). */}
         <div className="lg:hidden relative z-10 flex w-full flex-1 flex-col">
-          <div className="px-6 sm:px-12 pt-10 sm:pt-12 relative">
-            <div className="text-[clamp(38px,8vw,56px)] font-semibold leading-[1.05] tracking-[-0.03em] mb-0.5">
-              <BlurText
-                text="Pay Your Dues"
-                delay={80}
-                animateBy="words"
-                direction="top"
-                stepDuration={0.36}
-                className="text-white block"
-              />
-            </div>
-            <div className="mb-6 text-white text-[clamp(38px,8vw,56px)] font-semibold leading-[1.05] tracking-[-0.03em]">
-              <BlurText
-                text="Effortlessly"
-                delay={400}
-                animateBy="words"
-                direction="top"
-                stepDuration={0.42}
-                className="block"
-              />
-            </div>
-            <p className="text-[15px] sm:text-[16px] leading-relaxed mb-8 max-w-[300px] sm:max-w-[440px] text-white/50">
+          <div className="landing-container pt-10 sm:pt-12 relative">
+            <h1 aria-label="Pay Your Dues Effortlessly">
+              <span className="block landing-h1 text-[clamp(38px,8vw,56px)] font-semibold leading-[1.05] tracking-[-0.03em] mb-0.5">
+                <BlurText
+                  text="Pay Your Dues"
+                  delay={80}
+                  animateBy="words"
+                  direction="top"
+                  stepDuration={0.36}
+                  className="text-white block"
+                />
+              </span>
+              <span className="block landing-h1 mb-6 text-white text-[clamp(38px,8vw,56px)] font-semibold leading-[1.05] tracking-[-0.03em]">
+                <BlurText
+                  text="Effortlessly"
+                  delay={400}
+                  animateBy="words"
+                  direction="top"
+                  stepDuration={0.42}
+                  className="block"
+                />
+              </span>
+            </h1>
+            <p className="landing-body text-[15px] sm:text-[16px] leading-relaxed mb-8 max-w-[300px] sm:max-w-[440px] text-white/50">
               Stop sending screenshots of receipts. Get instant proof of payment, track your
               history, and never miss a deadline again.
             </p>
@@ -247,7 +251,7 @@ export default function MembersHero() {
 
           {/* Phone — text stays left-anchored (px-6/px-12 above), no
               centering wrapper. Phone size is driven by CenteredPhoneHeroDemo. */}
-          <div className="relative mt-auto w-full pt-10 drop-shadow-[0_16px_40px_rgba(120,10,160,0.5)]">
+          <div className="relative w-full pt-8 drop-shadow-[0_16px_40px_rgba(120,10,160,0.5)]">
             <ScaledPhoneHeroDemo centered />
           </div>
         </div>

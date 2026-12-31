@@ -921,10 +921,10 @@ export default function OrganizationAI() {
   const navigate = useNavigate();
 
   return (
-    <section id="glass-ai" className="@container py-[clamp(64px,8vw,104px)]">
-      <div className="mx-auto max-w-[1140px] px-6">
-        <header className="mx-auto mb-10 max-w-[920px] text-center lg:mb-32">
-          <div className="mb-5 flex justify-center">
+    <section id="glass-ai" className="@container landing-section">
+      <div className="landing-container">
+        <header className="landing-heading-gap mx-auto max-w-[920px] text-center">
+          <div className="landing-label-gap flex justify-center">
             <span className="inline-flex items-center rounded-full border border-brand-deep/25 px-5 py-2 text-[13px] font-medium text-brand-deep">
               Introducing Glass AI
             </span>
@@ -932,16 +932,16 @@ export default function OrganizationAI() {
           <h2 className="text-[clamp(30px,5.5vw,62px)] font-bold leading-[1.12] tracking-[-0.02em] text-brand-ink">
             Less doing. More getting things done.
           </h2>
-          <p className="mx-auto mt-4 max-w-[720px] text-[clamp(15px,2vw,17px)] leading-[1.7] text-black/60">
+          <p className="landing-body mx-auto mt-3 max-w-[720px] text-[clamp(15px,2vw,17px)] leading-[1.7] text-black/60">
             From analysing payments to carrying out administrative tasks, simply tell Glass what you
             need and let it do the work.
           </p>
         </header>
 
-        <div className="relative isolate mx-auto grid max-w-[1040px] items-center gap-8 px-2 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14">
+        <div className="relative isolate grid items-center gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -inset-y-6 left-1/2 -z-10 w-[max(70cqw,calc(100%_+_32px))] -translate-x-1/2 border border-black/10 bg-white/60 lg:-inset-y-22 xl:w-[max(calc(70cqw_+_16px),calc(100%_+_40px))]"
+            className="pointer-events-none absolute -inset-y-6 left-1/2 -z-10 w-[max(70cqw,calc(100%_+_32px))] -translate-x-1/2 border border-black/10 bg-white/60 lg:-inset-y-10 xl:w-[max(calc(70cqw_+_16px),calc(100%_+_40px))]"
           />
           <ul className="space-y-6 md:space-y-8">
             {FEATURES.map(({ title, description, icon: Icon }) => (
@@ -964,7 +964,7 @@ export default function OrganizationAI() {
           <AIDemo />
         </div>
 
-        <div className="mt-10 flex justify-center lg:mt-32">
+        <div className="mt-10 flex justify-center lg:mt-20">
           <Button
             onClick={() => goToApp("/sign-up", navigate)}
             fullWidth={false}

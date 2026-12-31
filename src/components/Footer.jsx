@@ -76,7 +76,7 @@ export default function Footer() {
 
   return (
     <footer className="relative isolate overflow-hidden bg-brand-ink text-white">
-      <div className="mx-auto max-w-[1140px] px-6 pt-20 md:pt-28">
+      <div className="landing-container pt-[var(--landing-section)]">
         <div className="mx-auto max-w-[860px] pb-12 text-center md:pb-14">
           <h2 className="mb-2 grid text-[clamp(30px,5vw,54px)] leading-tight font-bold tracking-tight text-white">
             <BlurText
@@ -88,7 +88,7 @@ export default function Footer() {
               centered
             />
             <BlurText
-              text="Start building your Community."
+              text="Start building your Organization."
               delay={120}
               animateBy="words"
               direction="top"
@@ -97,7 +97,7 @@ export default function Footer() {
             />
           </h2>
           <p className="mx-auto mb-10 max-w-[720px] text-[16px] leading-relaxed text-white/60">
-            Join other forward-thinking communities today.
+            Join other forward-thinking organizations today.
           </p>
           <LandingCta
             onClick={() => goToApp("/sign-up", navigate)}

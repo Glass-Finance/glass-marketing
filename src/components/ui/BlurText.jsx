@@ -1,5 +1,5 @@
-import { motion } from "motion/react";
-import { useEffect, useRef, useState, useMemo } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { Fragment, useEffect, useRef, useState, useMemo } from "react";
 
 const buildKeyframes = (from, steps) => {
   const keys = new Set([...Object.keys(from), ...steps.flatMap((s) => Object.keys(s))]);
@@ -34,9 +34,14 @@ const BlurText = ({
   const elements = animateBy === "words" ? text.split(" ") : text.split("");
   const [inView, setInView] = useState(false);
   const ref = useRef(null);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    if (!ref.current) return;
+    if (!ref.current || reduceMotion) return;
+    if (!("IntersectionObserver" in window)) {
+      setInView(true);
+      return;
+    }
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -48,7 +53,7 @@ const BlurText = ({
     );
     observer.observe(ref.current);
     return () => observer.disconnect();
-  }, [threshold, rootMargin]);
+  }, [threshold, rootMargin, reduceMotion]);
 
   const defaultFrom = useMemo(
     () =>
@@ -82,11 +87,10 @@ const BlurText = ({
     stepCount === 1 ? 0 : i / (stepCount - 1),
   );
 
+  if (reduceMotion) return <span className={className}>{text}</span>;
+
   return (
-    <span
-      ref={ref}
-      className={`inline-flex flex-wrap ${centered ? "justify-center w-full" : "justify-start w-auto"} ${className}`}
-    >
+    <span ref={ref} className={`${centered ? "block text-center" : ""} ${className}`}>
       {elements.map((segment, index) => {
         const animateKeyframes = buildKeyframes(fromSnapshot, toSnapshots);
         const spanTransition = {
@@ -97,21 +101,22 @@ const BlurText = ({
         spanTransition.ease = easing;
 
         return (
-          <motion.span
-            className={
-              isMobileScreen
-                ? "inline-block will-change-[transform,opacity]"
-                : "inline-block will-change-[transform,filter,opacity]"
-            }
-            key={index}
-            initial={fromSnapshot}
-            animate={inView ? animateKeyframes : fromSnapshot}
-            transition={spanTransition}
-            onAnimationComplete={index === elements.length - 1 ? onAnimationComplete : undefined}
-          >
-            {segment === " " ? "\u00A0" : segment}
-            {animateBy === "words" && index < elements.length - 1 && "\u00A0"}
-          </motion.span>
+          <Fragment key={index}>
+            <motion.span
+              className={
+                isMobileScreen
+                  ? "inline-block will-change-[transform,opacity]"
+                  : "inline-block will-change-[transform,filter,opacity]"
+              }
+              initial={fromSnapshot}
+              animate={inView ? animateKeyframes : fromSnapshot}
+              transition={spanTransition}
+              onAnimationComplete={index === elements.length - 1 ? onAnimationComplete : undefined}
+            >
+              {segment === " " ? "\u00A0" : segment}
+            </motion.span>
+            {animateBy === "words" && index < elements.length - 1 && " "}
+          </Fragment>
         );
       })}
     </span>

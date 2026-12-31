@@ -1,3 +1,4 @@
+import "@fontsource/outfit/latin-400.css";
 import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
@@ -282,13 +283,13 @@ export default function CTASection({
     : "0 4px 20px rgba(0,0,0,0.25)";
 
   return (
-    <section ref={sectionRef} className="relative isolate py-14 px-6 overflow-hidden">
+    <section ref={sectionRef} className="landing-section relative isolate overflow-hidden">
       <div
         ref={cardRef}
-        className={`relative mx-auto flex flex-col items-center justify-center overflow-hidden rounded-3xl text-center ${
+        className={`landing-container relative flex flex-col items-center justify-center overflow-hidden rounded-3xl text-center ${
           withWaves
-            ? "min-h-[clamp(340px,43.7vw,532px)] max-w-[1217px] bg-[#001f6e] px-6 py-12"
-            : "min-h-[300px] max-w-[1140px] bg-brand-navy [padding:clamp(40px,7vw,88px)_clamp(24px,10vw,200px)]"
+            ? "min-h-[clamp(340px,43.7vw,532px)] bg-[#001f6e] px-6 py-12"
+            : "min-h-[300px] bg-brand-navy [padding:clamp(40px,7vw,88px)_clamp(24px,10vw,200px)]"
         }`}
       >
         {withWaves ? (
@@ -303,7 +304,7 @@ export default function CTASection({
               height="532"
               loading="lazy"
               decoding="async"
-              className="absolute inset-0 h-full w-full object-cover object-right sm:object-fill"
+              className="absolute inset-0 h-full w-full object-cover object-right sm:object-center"
             />
             <div className="absolute inset-0 bg-[linear-gradient(90deg,#001f6e1a_0%,#001f6e_27.034%,#001f6e_60.248%,#001f6e1a_100%)]" />
           </div>

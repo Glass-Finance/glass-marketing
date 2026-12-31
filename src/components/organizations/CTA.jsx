@@ -1,4 +1,3 @@
-import "@fontsource/outfit/latin-400.css";
 import { useNavigate } from "react-router-dom";
 import { goToApp } from "../../utils/deviceRedirect";
 import CTASection from "../common/CTASection";

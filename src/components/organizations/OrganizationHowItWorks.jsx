@@ -78,12 +78,9 @@ export default function OrganizationHowItWorks() {
   const onCtaClick = () => goToApp("/sign-up", navigate);
 
   return (
-    <section
-      className="mx-auto w-full max-w-[1216px] px-5 py-[clamp(48px,8vw,104px)]"
-      id="how-it-works"
-    >
-      <div className="text-center mb-12 max-[761px]:mb-8">
-        <div className="mb-5 flex justify-center">
+    <section className="landing-container landing-section" id="how-it-works">
+      <div className="landing-heading-gap text-center">
+        <div className="landing-label-gap flex justify-center">
           <span className="inline-flex items-center border border-brand-deep/25 text-brand-deep text-[13px] font-medium px-5 py-2 rounded-full">
             How We Work
           </span>
@@ -95,7 +92,7 @@ export default function OrganizationHowItWorks() {
         </h2>
 
         <p
-          className="text-[clamp(15px,2vw,17px)] text-black/60 mx-auto leading-[1.7]"
+          className="landing-body text-[clamp(15px,2vw,17px)] text-black/60 mx-auto leading-[1.7]"
           style={{ maxWidth: "720px" }}
         >
           Set up your community, link member payment methods, and let Glass handle the rest.
@@ -116,7 +113,7 @@ export default function OrganizationHowItWorks() {
               {STEPS.map((step, i) => (
                 <article
                   key={step.screen}
-                  className={`hiw-scene${started && i === active ? " is-active" : ""}`}
+                  className={`hiw-scene${i === 0 ? " hiw-scene--create-community" : ""}${started && i === active ? " is-active" : ""}`}
                   role="group"
                   aria-roledescription="slide"
                   aria-label={`${i + 1} of ${COUNT}`}

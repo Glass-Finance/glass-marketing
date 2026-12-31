@@ -104,7 +104,7 @@ export default function Navbar() {
   // while it's open (rotate/resize), drop the open state so the shell doesn't
   // keep the menu's background/radius on the desktop layout.
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px)");
+    const mq = window.matchMedia("(min-width: 1152px)");
     const closeOnDesktop = () => {
       if (mq.matches) setMenuOpen(false);
     };
@@ -151,11 +151,11 @@ export default function Navbar() {
             the panel to gray and ghosted the copy through the links and
             buttons. ── */}
         <div
-          className={`mx-3 sm:mx-6 lg:mx-auto lg:w-fit max-w-[1280px] overflow-hidden rounded-[29px] sm:rounded-[32px] lg:rounded-full transition-[background-color,box-shadow] duration-300 motion-reduce:transition-none ${
+          className={`landing-container overflow-hidden rounded-[29px] sm:rounded-[32px] min-[1152px]:rounded-full transition-[background-color,box-shadow] duration-300 motion-reduce:transition-none ${
             scrolled || menuOpen ? "shadow-[0_8px_32px_rgba(0,0,0,0.35)]" : "shadow-none"
           } ${menuOpen ? "bg-black" : scrolled ? "bg-black/80" : "bg-transparent"}`}
         >
-          <div className="flex items-center justify-between lg:justify-start gap-3 sm:gap-4 lg:gap-6 px-4 sm:px-5 lg:px-6 h-[58px] sm:h-[64px]">
+          <div className="flex items-center justify-between gap-3 sm:gap-4 min-[1152px]:gap-6 px-4 sm:px-5 min-[1152px]:px-6 h-[58px] sm:h-[64px]">
             {/* ── Logo ── */}
             <Link to="/" className="flex items-center gap-2.5 no-underline shrink-0">
               <img
@@ -175,11 +175,11 @@ export default function Navbar() {
             {/* ── lg+: toggle, links, CTAs — separate flex children so the
                 row's own justify-between spacing applies between them,
                 instead of a fixed gap value cramming them together. ── */}
-            <div className="hidden lg:block mx-10">
+            <div className="hidden min-[1152px]:block mx-10">
               <ViewToggle viewMode={viewMode} onChange={handleViewModeChange} />
             </div>
 
-            <div className="hidden lg:flex items-center gap-7">
+            <div className="hidden min-[1152px]:flex items-center gap-7">
               {navItems.map(({ label, id, href }) =>
                 href ? (
                   <a
@@ -202,7 +202,7 @@ export default function Navbar() {
               )}
             </div>
 
-            <div className="hidden lg:flex items-center gap-3 shrink-0">
+            <div className="hidden min-[1152px]:flex items-center gap-3 shrink-0">
               <LandingCta
                 onClick={() =>
                   goToApp(viewMode === "organizations" ? "/sign-up" : "/member/join", navigate)
@@ -221,12 +221,12 @@ export default function Navbar() {
               </button>
             </div>
 
-            {/* ── < lg: compact toggle (tablet only, ≥640px) + circular
+            {/* ── < min-[1152px]: compact toggle (tablet only, ≥640px) + circular
                 hamburger. Below 640px there simply isn't room for logo +
                 toggle text + a hamburger button without crowding or
                 wrapping, so the toggle moves into the expanded menu
                 instead — see below. ── */}
-            <div className="flex lg:hidden items-center gap-2.5">
+            <div className="flex min-[1152px]:hidden items-center gap-2.5">
               <div className="hidden sm:block">
                 <ViewToggle viewMode={viewMode} onChange={handleViewModeChange} compact />
               </div>
@@ -234,7 +234,7 @@ export default function Navbar() {
                 onClick={() => setMenuOpen(!menuOpen)}
                 aria-label={menuOpen ? "Close menu" : "Open menu"}
                 aria-expanded={menuOpen}
-                className="w-9 h-9 flex items-center justify-center rounded-full bg-white/10 border border-white/[0.15] text-white/80 hover:text-white hover:bg-white/15 transition-colors cursor-pointer shrink-0"
+                className="size-11 flex items-center justify-center rounded-full bg-white/10 border border-white/[0.15] text-white/80 hover:text-white hover:bg-white/15 transition-colors cursor-pointer shrink-0"
               >
                 {/* Both glyphs share one slot and rotate the same direction
                     (out: 0 → 90°, in: -90° → 0°; mirrored on close), so the
@@ -261,7 +261,7 @@ export default function Navbar() {
             {menuOpen && (
               <motion.div
                 key="mobile-menu"
-                className="lg:hidden overflow-hidden"
+                className="min-[1152px]:hidden overflow-hidden"
                 initial={{ height: 0 }}
                 animate={{ height: "auto" }}
                 exit={{ height: 0 }}

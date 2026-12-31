@@ -246,7 +246,7 @@ function HomeScreen({ homeRef, homeScroll }) {
 
       {/* Greeting */}
       <div style={{ padding: "4px 20px 20px 20px" }}>
-        <h1 style={{ fontSize: 24, fontWeight: 500, color: "#111", margin: 0 }}>Hi David,</h1>
+        <p style={{ fontSize: 24, fontWeight: 500, color: "#111", margin: 0 }}>Hi David,</p>
         <p style={{ fontSize: 13, color: "#888", margin: "3px 0 0 0" }}>
           Here&apos;s Your Community At A Glance
         </p>
@@ -543,6 +543,7 @@ function HomeScreen({ homeRef, homeScroll }) {
 
 // ─── The auto-playing phone demo ─────────────────────────────────────────────
 export default function PhoneHeroDemo({ className = "" }) {
+  const demoRef = useRef(null);
   const homeElRef = useRef(null);
   const timersRef = useRef([]);
   const aliveRef = useRef(true);
@@ -564,7 +565,9 @@ export default function PhoneHeroDemo({ className = "" }) {
   const [tap, setTap] = useState(null);
 
   useEffect(() => {
-    aliveRef.current = true;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = !("IntersectionObserver" in window);
+    let playing = false;
 
     function at(t, fn) {
       timersRef.current.push(
@@ -667,11 +670,39 @@ export default function PhoneHeroDemo({ className = "" }) {
       at(57300, () => loop());
     }
 
-    loop();
-    return () => {
+    function stop() {
       aliveRef.current = false;
       timersRef.current.forEach(clearTimeout);
       timersRef.current = [];
+    }
+
+    function sync() {
+      const next = visible && !document.hidden && !reduced.matches;
+      if (next === playing && !reduced.matches) return;
+      playing = next;
+      if (!playing) stop();
+      else aliveRef.current = true;
+      setHomeScroll(0);
+      setTap(null);
+      setOv((screens) => Object.fromEntries(Object.keys(screens).map((key) => [key, false])));
+      if (playing) loop();
+    }
+
+    const observer = visible
+      ? null
+      : new IntersectionObserver(([entry]) => {
+          visible = entry.isIntersecting;
+          sync();
+        });
+    observer?.observe(demoRef.current);
+    reduced.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", sync);
+    sync();
+    return () => {
+      stop();
+      observer?.disconnect();
+      reduced.removeEventListener("change", sync);
+      document.removeEventListener("visibilitychange", sync);
     };
   }, []);
 
@@ -680,6 +711,7 @@ export default function PhoneHeroDemo({ className = "" }) {
 
   return (
     <div
+      ref={demoRef}
       className={className}
       style={{
         position: "relative",
@@ -992,7 +1024,7 @@ function FittedPhoneHeroDemo({ maxWidth, className = "" }) {
 const CENTERED_SCREEN_FRACTION = 0.2; // tablet: screen width as a share of the container
 const CENTERED_SCREEN_MAX_PX = 200; // tablet: never bigger than this (was 280)
 const MOBILE_BREAKPOINT_PX = 640; // matches Tailwind `sm`
-const MOBILE_SCREEN_FRACTION = 0.28; // phones: much smaller (≈130px screen on a 390px-wide phone)
+const MOBILE_SCREEN_FRACTION = 0.32;
 const MOBILE_SCREEN_MAX_PX = 150;
 
 function CenteredPhoneHeroDemo({ className = "" }) {
