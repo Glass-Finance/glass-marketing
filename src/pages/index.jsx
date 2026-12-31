@@ -10,7 +10,6 @@ import OurSolution from "../components/organizations/OurSolution";
 import GetStarted from "../components/organizations/GetStarted";
 import OrganizationAI from "../components/organizations/OrganizationAI";
 import UseCases from "../components/UseCases";
-import TrustedBy from "../components/TrustedBy";
 import OrganizationSecurity from "../components/organizations/OrganizationSecurity";
 import CTA from "../components/organizations/CTA";
 import WhyGlass from "../components/WhyGlass";
@@ -51,7 +50,6 @@ export default function OrganizationsHome() {
       <GetStarted />
       <OrganizationAI />
       <UseCases />
-      <TrustedBy />
       <OrganizationSecurity />
       <CTA />
       <WhyGlass />
