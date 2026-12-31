@@ -1,24 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import {
-  ArrowRight,
-  BarChart3,
-  MessageCircle,
-  MoreHorizontal,
-  Sparkles,
-  X,
-  Zap,
-} from "lucide-react";
+import { ArrowRight, BarChart3, MessageCircle, X, Zap } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { Button } from "../ui/Button";
 import { goToApp } from "../../utils/deviceRedirect";
+
+const ASSISTANT_MARK_SRC = "/ai/assistant-mark.svg";
 
 /**
  * Glass AI section.
  * The demo is real UI driven by a small state machine (no Lottie, no inline styles).
  * It auto-plays once when scrolled into view; any click hands control to the visitor.
  *
- * The small buttons inside the demo (chips, card buttons, the three-dot button, "Ask Assistant"
+ * The small buttons inside the demo (chips, card buttons, "Ask Assistant"
  * and the context pill's close button) are plain <button>s with explicit sizing, so their text
  * always fits and they never inherit fixed heights / nowrap from the shared Button component.
  */
@@ -289,57 +283,62 @@ function Loading({ children }) {
 }
 
 /**
- * Opening card. The arrow flies in, clicks the three-dot button, the "Ask Assistant" button
- * pops up in its place, the arrow clicks that, and the demo moves on to the chat.
+ * The cursor hovers over the dues card to reveal Ask Assistant, then clicks it.
  * `onAuto` advances the autoplay; `onAsk` is a visitor's own click (it hands them control).
  */
 function PlanTeaser({ onAsk, onAuto, active = true }) {
   const reduceMotion = useReducedMotion();
   const rootRef = useRef(null);
-  const dotsRef = useRef(null);
+  const cardRef = useRef(null);
   const askRef = useRef(null);
   const manual = useRef(false);
   const autoRef = useRef(onAuto);
-  const [isManual, setIsManual] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [showAssistant, setShowAssistant] = useState(false);
   const [cursor, setCursor] = useState(null);
 
   useEffect(() => {
     autoRef.current = onAuto;
   }, [onAuto]);
 
-  const tipOf = (el) => {
+  const tipOf = (el, x = 0.62, y = 0.55) => {
     const r = rootRef.current.getBoundingClientRect();
     const t = el.getBoundingClientRect();
-    return { x: t.left - r.left + t.width * 0.62, y: t.top - r.top + t.height * 0.55 };
+    return { x: t.left - r.left + t.width * x, y: t.top - r.top + t.height * y };
   };
 
-  // 1. arrow flies in to the three dots, clicks, and the menu opens.
-  //    Only starts once the section is actually on screen.
   useEffect(() => {
     const root = rootRef.current;
-    if (!active || !root || !dotsRef.current) return undefined;
+    if (!active || !root || !cardRef.current) return undefined;
     const r = root.getBoundingClientRect();
     const k = r.width / 599;
     setCursor({
       size: 31 * k,
       from: { x: 557.5 * k, y: (r.height / 480) * 427.5 },
-      ...tipOf(dotsRef.current),
+      ...tipOf(cardRef.current, 0.86, 0.5),
       delay: 0.2 * SLOW,
       duration: 1.2 * SLOW,
+      click: false,
     });
     const timer = setTimeout(() => {
-      if (!manual.current) setOpen(true);
-    }, pace(1700));
+      if (!manual.current) setShowAssistant(true);
+    }, pace(1400));
     return () => clearTimeout(timer);
   }, [active]);
 
-  // 2. once the menu is open, the arrow moves to "Ask Assistant", clicks, and we advance.
   useEffect(() => {
-    if (!active || !open || manual.current) return undefined;
+    if (!active || !showAssistant || manual.current) return undefined;
     const move = setTimeout(() => {
       if (askRef.current) {
-        setCursor((c) => c && { ...c, ...tipOf(askRef.current), delay: 0, duration: 0.6 * SLOW });
+        setCursor(
+          (c) =>
+            c && {
+              ...c,
+              ...tipOf(askRef.current, 0.47, 0.5),
+              delay: 0,
+              duration: 0.6 * SLOW,
+              click: true,
+            },
+        );
       }
     }, pace(450));
     const next = setTimeout(
@@ -352,49 +351,40 @@ function PlanTeaser({ onAsk, onAuto, active = true }) {
       clearTimeout(move);
       clearTimeout(next);
     };
-  }, [open, active]);
+  }, [showAssistant, active]);
 
   return (
-    <div ref={rootRef} className="relative grid h-full place-items-center p-5 sm:p-8">
-      <div className="grid w-full min-w-0 max-w-[360px] gap-3.5 rounded-g-2 border border-black/10 bg-white/90 p-5 text-[13px] text-black shadow-sm">
+    <div ref={rootRef} className="@container relative grid h-full place-items-center p-5 sm:p-8">
+      <div
+        ref={cardRef}
+        className="group relative grid w-full min-w-0 max-w-[360px] gap-3.5 rounded-g-2 border border-black/10 bg-white/90 p-5 text-[13px] text-black shadow-sm"
+      >
         <div className="flex min-h-8 items-center justify-between gap-2">
           <span className="whitespace-nowrap rounded bg-success-wash px-2 py-0.5 text-xs font-medium text-success">
             ● Active
           </span>
-          {open ? (
-            <motion.button
-              ref={askRef}
-              type="button"
-              onClick={() => {
-                manual.current = true;
-                setIsManual(true);
-                onAsk();
-              }}
-              className="inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-g-1 border border-black/10 bg-white px-3 text-[13px] font-medium leading-none text-[#0030A8] shadow-md transition hover:shadow-lg"
-              initial={reduceMotion ? false : { opacity: 0, scale: 0.85 }}
-              animate={{ opacity: 1, scale: 1 }}
-              style={{ transformOrigin: "100% 0" }}
-              transition={{ duration: 0.2, ease: "easeOut" }}
-            >
-              <Sparkles className="h-4 w-4 shrink-0 text-[#8B5FD6]" aria-hidden="true" />
-              <span>Ask Assistant</span>
-            </motion.button>
-          ) : (
-            <button
-              ref={dotsRef}
-              type="button"
-              aria-label="More actions"
-              onClick={() => {
-                manual.current = true;
-                setIsManual(true);
-                setCursor(null);
-                setOpen(true);
-              }}
-              className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-black/15 bg-white p-0 text-black/70 transition hover:bg-black/[0.03]"
-            >
-              <MoreHorizontal className="h-4 w-4" aria-hidden="true" />
-            </button>
-          )}
+          <button
+            ref={askRef}
+            type="button"
+            onClick={() => {
+              manual.current = true;
+              onAsk();
+            }}
+            className={`absolute top-[11px] z-10 inline-flex h-[42px] w-[130px] items-center gap-1 whitespace-nowrap rounded-[2px] border border-black/10 bg-white/60 px-1 text-xs font-medium leading-4 text-black shadow-[0_4px_4px_#00000040] backdrop-blur-[60px] transition-opacity [right:clamp(-44px,calc((360px_-_100cqw)/2_+_5px),-15px)] motion-reduce:transition-none ${
+              showAssistant
+                ? "opacity-100"
+                : "pointer-events-none opacity-0 group-hover:pointer-events-auto group-hover:opacity-100 focus-visible:pointer-events-auto focus-visible:opacity-100 [@media(hover:none)]:pointer-events-auto [@media(hover:none)]:opacity-100"
+            }`}
+          >
+            <img
+              src={ASSISTANT_MARK_SRC}
+              alt=""
+              width="24"
+              height="24"
+              className="size-6 shrink-0"
+            />
+            <span>Ask Assistant</span>
+          </button>
         </div>
         <div className="flex items-center justify-between gap-2">
           <span className="min-w-0 font-medium">Association Dues</span>
@@ -416,7 +406,7 @@ function PlanTeaser({ onAsk, onAuto, active = true }) {
           <span className="shrink-0 whitespace-nowrap">Due Apr 1</span>
         </div>
       </div>
-      {cursor && !isManual && (
+      {cursor && (
         <Cursor
           x={cursor.x}
           y={cursor.y}
@@ -424,6 +414,7 @@ function PlanTeaser({ onAsk, onAuto, active = true }) {
           from={reduceMotion ? undefined : cursor.from}
           delay={cursor.delay}
           duration={cursor.duration}
+          click={cursor.click}
         />
       )}
     </div>
@@ -459,14 +450,15 @@ const CURSOR_PATH =
  * Big black arrow that glides to (x, y), then "clicks": the arrow dips and a purple ring expands.
  * (x, y) is the arrow tip; size is the icon size in px. `from` sets where it starts.
  */
-function Cursor({ x, y, size = 26, from, duration = 0.6 * SLOW, delay = 0 }) {
+function Cursor({ x, y, size = 26, from, duration = 0.6 * SLOW, delay = 0, click = true }) {
   const reduceMotion = useReducedMotion();
   const [clicks, setClicks] = useState(0);
 
   useEffect(() => {
+    if (!click) return undefined;
     const timer = setTimeout(() => setClicks((n) => n + 1), (delay + duration) * 1000 + 150);
     return () => clearTimeout(timer);
-  }, [x, y, delay, duration]);
+  }, [x, y, delay, duration, click]);
 
   return (
     <motion.div
@@ -499,7 +491,7 @@ function Cursor({ x, y, size = 26, from, duration = 0.6 * SLOW, delay = 0 }) {
         className="drop-shadow-md"
         style={{ transformOrigin: "0 0" }}
         initial={{ scale: 1 }}
-        animate={{ scale: reduceMotion ? 1 : [1, 0.82, 1] }}
+        animate={{ scale: reduceMotion || !click ? 1 : [1, 0.82, 1] }}
         transition={{ duration: 0.3 }}
       >
         <path d={CURSOR_PATH} fill="#000" stroke="#fff" strokeWidth="1" />
@@ -583,7 +575,7 @@ function Chat({ stage, go, auto, lap = 0, panAt = 0 }) {
       className="relative flex h-full flex-col overflow-hidden rounded-sm bg-[#F8F8FA] text-black shadow-2xl shadow-black/10"
     >
       <header className="flex items-center gap-2 border-b border-black/10 px-5 pb-3 pt-4 text-sm font-medium">
-        <Sparkles className="h-4 w-4 shrink-0 text-[#8B5FD6]" aria-hidden="true" />
+        <img src={ASSISTANT_MARK_SRC} alt="" width="16" height="16" className="size-4 shrink-0" />
         AI Assistant
       </header>
 
@@ -859,7 +851,7 @@ function AIDemo() {
 
     const timer = setTimeout(() => {
       if (restarts) {
-        // loop: back to the three-dot teaser at the very beginning
+        // Loop back to the payment card teaser.
         setAuto(true);
         setLap(0);
         setStage(STAGE.TEASER);
@@ -929,9 +921,9 @@ export default function OrganizationAI() {
   const navigate = useNavigate();
 
   return (
-    <section id="glass-ai" className="py-[clamp(64px,8vw,104px)]">
+    <section id="glass-ai" className="@container py-[clamp(64px,8vw,104px)]">
       <div className="mx-auto max-w-[1140px] px-6">
-        <header className="mx-auto mb-10 max-w-[920px] text-center md:mb-14">
+        <header className="mx-auto mb-10 max-w-[920px] text-center lg:mb-32">
           <div className="mb-5 flex justify-center">
             <span className="inline-flex items-center rounded-full border border-brand-deep/25 px-5 py-2 text-[13px] font-medium text-brand-deep">
               Introducing Glass AI
@@ -946,7 +938,11 @@ export default function OrganizationAI() {
           </p>
         </header>
 
-        <div className="mx-auto grid max-w-[1040px] items-center gap-8 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-14">
+        <div className="relative isolate mx-auto grid max-w-[1040px] items-center gap-8 px-2 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-y-6 left-1/2 -z-10 w-[max(70cqw,calc(100%_+_32px))] -translate-x-1/2 border border-black/10 bg-white/60 lg:-inset-y-22 xl:w-[max(calc(70cqw_+_16px),calc(100%_+_40px))]"
+          />
           <ul className="space-y-6 md:space-y-8">
             {FEATURES.map(({ title, description, icon: Icon }) => (
               <li key={title} className="flex items-start gap-4">
@@ -954,10 +950,12 @@ export default function OrganizationAI() {
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div className="pt-1">
-                  <h3 className="text-[18px] font-semibold leading-snug text-brand-deep">
+                  <h3 className="text-base font-semibold leading-snug text-brand-deep sm:text-[18px]">
                     {title}
                   </h3>
-                  <p className="mt-1.5 text-[15px] leading-[1.6] text-black/60">{description}</p>
+                  <p className="mt-1.5 text-sm leading-[1.6] text-black/60 sm:text-[15px]">
+                    {description}
+                  </p>
                 </div>
               </li>
             ))}
@@ -966,7 +964,7 @@ export default function OrganizationAI() {
           <AIDemo />
         </div>
 
-        <div className="mt-10 flex justify-center md:mt-12">
+        <div className="mt-10 flex justify-center lg:mt-32">
           <Button
             onClick={() => goToApp("/sign-up", navigate)}
             fullWidth={false}

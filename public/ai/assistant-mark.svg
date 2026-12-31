@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path id="Star 17" d="M12 0L15.2411 8.75891L24 12L15.2411 15.2411L12 24L8.75891 15.2411L0 12L8.75891 8.75891L12 0Z" fill="url(#paint0_linear_0_100)"/>
+<defs>
+<linearGradient id="paint0_linear_0_100" x1="-4.31508e-07" y1="36.5" x2="18.7742" y2="-1.74194" gradientUnits="userSpaceOnUse">
+<stop offset="0.14602" stop-color="#3F2FB1"/>
+<stop offset="0.793023" stop-color="#AE86DF"/>
+<stop offset="0.956974" stop-color="#D1BAED"/>
+</linearGradient>
+</defs>
+</svg>
